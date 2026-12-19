@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
 setTimeout(function () {
 
     // Redirect to Home Page
-    window.location.href = "home.html";
+    window.location.href = "admin-login.html";
 
 }, 5000);
 
