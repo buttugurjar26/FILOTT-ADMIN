@@ -1,24 +1,22 @@
 import { supabase } from "./supabase.js";
-import { applyLanguage } from "./language.js";
 
 // ===============================
-// FILMY OTT SECURE ADMIN LOGIN
+// FILOTT-ADMIN LOGIN
 // ===============================
 
 document.addEventListener("DOMContentLoaded", () => {
-applyLanguage();
 
-const loginBtn = document.getElementById("loginBtn");
+    const loginBtn = document.getElementById("loginBtn");
 
-if (loginBtn) {
-    loginBtn.addEventListener("click", window.adminLogin);
-}
+    if (loginBtn) {
+        loginBtn.addEventListener("click", window.adminLogin);
+    }
 
-const forgotBtn = document.getElementById("adminForgotPassword");
+    const forgotBtn = document.getElementById("adminForgotPassword");
 
-if (forgotBtn) {
-    forgotBtn.addEventListener("click", window.adminForgotPassword);
-}
+    if (forgotBtn) {
+        forgotBtn.addEventListener("click", window.adminForgotPassword);
+    }
 
 });
 
@@ -28,51 +26,57 @@ if (forgotBtn) {
 
 window.adminLogin = async function () {
 
-const emailInput = document.getElementById("adminEmail");
-const passwordInput = document.getElementById("adminPassword");
-const error = document.getElementById("error");
+    const emailInput = document.getElementById("adminEmail");
+    const passwordInput = document.getElementById("adminPassword");
+    const error = document.getElementById("error");
 
-const email = emailInput.value.trim();
-const password = passwordInput.value;
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
 
-if (error) error.innerText = "";
+    if (error) error.innerText = "";
 
-if (!email || !password) {
-    if (error) error.innerText = "Please enter email and password";
-    return;
-}
-
-try {
-    const { data, error: loginError } =
-        await supabase.auth.signInWithPassword({ email, password });
-
-    if (loginError) throw loginError;
-
-    if (!data.user || !data.session) {
-        throw new Error("Login failed");
+    if (!email || !password) {
+        if (error) error.innerText = "Please enter email and password";
+        return;
     }
 
-    localStorage.removeItem("userId");
-    localStorage.removeItem("userName");
-    localStorage.removeItem("userEmail");
-    localStorage.removeItem("isLoggedIn");
+    try {
 
-    localStorage.setItem("adminLoggedIn", "true");
-    localStorage.setItem("isAdmin", "true");
+        const { data, error: loginError } =
+            await supabase.auth.signInWithPassword({
+                email,
+                password
+            });
 
-    window.location.href = "admin.html";
+        if (loginError) throw loginError;
 
-} catch (err) {
-    console.error("Admin Login Error:", err);
+        if (!data.user || !data.session) {
+            throw new Error("Login failed");
+        }
 
-    localStorage.removeItem("adminLoggedIn");
-    localStorage.removeItem("isAdmin");
+        localStorage.removeItem("userId");
+        localStorage.removeItem("userName");
+        localStorage.removeItem("userEmail");
+        localStorage.removeItem("isLoggedIn");
 
-    if (error) {
-        error.innerText = "Invalid Email or Password";
-        error.style.color = "red";
+        localStorage.setItem("adminLoggedIn", "true");
+        localStorage.setItem("isAdmin", "true");
+
+        window.location.href = "admin.html";
+
+    } catch (err) {
+
+        console.error("Admin Login Error:", err);
+
+        localStorage.removeItem("adminLoggedIn");
+        localStorage.removeItem("isAdmin");
+
+        if (error) {
+            error.innerText = "Invalid Email or Password";
+            error.style.color = "red";
+        }
+
     }
-}
 
 };
 
@@ -82,29 +86,34 @@ try {
 
 window.adminForgotPassword = async function () {
 
-const emailInput = document.getElementById("adminEmail");
+    const emailInput = document.getElementById("adminEmail");
+    const email = emailInput.value.trim();
 
-const email = emailInput.value.trim();
+    if (!email) {
+        alert("Please enter your Admin email first.");
+        emailInput.focus();
+        return;
+    }
 
-if (!email) {
-    alert("Please enter your Admin email first.");
-    emailInput.focus();
-    return;
-}
+    try {
 
-try {
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo:
-            "https://buttugurjar26.github.io/FILMY-OTT/reset-password.html?role=admin"
-    });
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
 
-    if (error) throw error;
+            redirectTo:
+                "https://buttugurjar26.github.io/FILOTT-ADMIN/reset-password.html?role=admin"
 
-    alert("Password reset link sent. Please check your email.");
+        });
 
-} catch (err) {
-    console.error("Admin Reset Error:", err);
-    alert("Reset link failed: " + err.message);
-}
+        if (error) throw error;
+
+        alert("Password reset link sent. Please check your email.");
+
+    } catch (err) {
+
+        console.error("Admin Reset Error:", err);
+
+        alert("Reset link failed: " + err.message);
+
+    }
 
 };
