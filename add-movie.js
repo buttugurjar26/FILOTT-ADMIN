@@ -3,13 +3,7 @@ import { supabase } from "./supabase.js";
 const CLOUD_NAME = "peni6puh";
 const UPLOAD_PRESET = "filmy-ott";
 
-
-// =====================================
-// CAST COUNTER
-// =====================================
-
 let castCounter = 0;
-
 
 // =====================================
 // CLOUDINARY UPLOAD
@@ -17,36 +11,29 @@ let castCounter = 0;
 
 async function uploadFile(file) {
 
-    const formData = new FormData();
+const formData = new FormData();
 
-    formData.append("file", file);
-    formData.append("upload_preset", UPLOAD_PRESET);
+formData.append("file", file);
+formData.append("upload_preset", UPLOAD_PRESET);
 
-    const response = await fetch(
-        `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`,
-        {
-            method: "POST",
-            body: formData
-        }
-    );
-
-    const data = await response.json();
-
-    if (!response.ok || !data.secure_url) {
-
-        console.error(
-            "Cloudinary Error:",
-            data
-        );
-
-        throw new Error(
-            "Cloudinary upload failed."
-        );
+const response = await fetch(
+    `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`,
+    {
+        method: "POST",
+        body: formData
     }
+);
 
-    return data.secure_url;
+const data = await response.json();
+
+if (!response.ok || !data.secure_url) {
+    console.error("Cloudinary Error:", data);
+    throw new Error("Cloudinary upload failed.");
 }
 
+return data.secure_url;
+
+}
 
 // =====================================
 // ADD CAST BOX
@@ -54,98 +41,60 @@ async function uploadFile(file) {
 
 function addCastBox() {
 
-    castCounter++;
+castCounter++;
 
-    const container =
-        document.getElementById(
-            "castContainer"
-        );
+const container = document.getElementById("castContainer");
 
+const castBox = document.createElement("div");
 
-    const castBox =
-        document.createElement(
-            "div"
-        );
+castBox.className = "cast-box";
+castBox.dataset.castId = castCounter;
 
+castBox.innerHTML = `
 
-    castBox.className =
-        "cast-box";
+    <div class="cast-box-header">
 
+        <strong>Cast ${castCounter}</strong>
 
-    castBox.dataset.castId =
-        castCounter;
-
-
-    castBox.innerHTML = `
-
-        <div class="cast-box-header">
-
-            <strong>
-                Cast ${castCounter}
-            </strong>
-
-            <button
-                type="button"
-                class="remove-cast-btn"
-            >
-                <i class="fa-solid fa-trash"></i>
-                Remove
-            </button>
-
-        </div>
-
-
-        <input
-            type="text"
-            class="cast-name"
-            placeholder="Cast Name"
+        <button
+            type="button"
+            class="remove-cast-btn"
         >
+            <i class="fa-solid fa-trash"></i>
+            Remove
+        </button>
 
+    </div>
 
-        <label>
+    <input
+        type="text"
+        class="cast-name"
+        placeholder="Cast Name"
+    >
 
-            Cast Image
+    <label>Cast Image</label>
 
-        </label>
+    <input
+        type="file"
+        class="cast-image"
+        accept="image/*"
+    >
 
+`;
 
-        <input
-            type="file"
-            class="cast-image"
-            accept="image/*"
-        >
+container.appendChild(castBox);
 
-    `;
+const removeBtn = castBox.querySelector(".remove-cast-btn");
 
+removeBtn.addEventListener("click", function () {
 
-    container.appendChild(
-        castBox
-    );
+    castBox.remove();
 
+    updateCastNumbers();
 
-    // =================================
-    // REMOVE CAST
-    // =================================
-
-    const removeBtn =
-        castBox.querySelector(
-            ".remove-cast-btn"
-        );
-
-
-    removeBtn.addEventListener(
-        "click",
-        function () {
-
-            castBox.remove();
-
-            updateCastNumbers();
-
-        }
-    );
+});
 
 }
-
 
 // =====================================
 // UPDATE CAST NUMBERS
@@ -153,65 +102,39 @@ function addCastBox() {
 
 function updateCastNumbers() {
 
-    const boxes =
-        document.querySelectorAll(
-            ".cast-box"
-        );
+const boxes = document.querySelectorAll(".cast-box");
 
+boxes.forEach(function (box, index) {
 
-    boxes.forEach(
-        function (box, index) {
+    const title = box.querySelector(".cast-box-header strong");
 
-            const title =
-                box.querySelector(
-                    ".cast-box-header strong"
-                );
+    if (title) {
+        title.textContent = "Cast " + (index + 1);
+    }
 
-
-            if (title) {
-
-                title.textContent =
-                    "Cast " +
-                    (index + 1);
-
-            }
-
-        }
-    );
+});
 
 }
-
 
 // =====================================
 // ADD CAST BUTTON
 // =====================================
 
-document.addEventListener(
-    "DOMContentLoaded",
-    function () {
+document.addEventListener("DOMContentLoaded", function () {
 
-        const addCastBtn =
-            document.getElementById(
-                "addCastBtn"
-            );
+const addCastBtn = document.getElementById("addCastBtn");
 
+if (addCastBtn) {
 
-        if (addCastBtn) {
+    addCastBtn.addEventListener("click", function () {
 
-            addCastBtn.addEventListener(
-                "click",
-                function () {
+        addCastBox();
 
-                    addCastBox();
+    });
 
-                }
-            );
+}
 
-        }
-
-    }
-);
-
+});
 
 // =====================================
 // SAVE MOVIE
@@ -219,476 +142,344 @@ document.addEventListener(
 
 window.saveMovie = async function () {
 
-    const status =
-        document.getElementById(
-            "uploadStatus"
-        );
+const status = document.getElementById("uploadStatus");
+
+const saveButton = document.getElementById("saveMovieBtn");
 
 
-    const saveButton =
-        document.getElementById(
-            "saveMovieBtn"
-        );
+// =================================
+// MOVIE DATA
+// =================================
+
+const title = document.getElementById("movieName").value.trim();
+
+const description = document.getElementById("movieDescription").value.trim();
+
+const posterFile = document.getElementById("moviePoster").files[0];
+
+const trailerFile = document.getElementById("movieTrailer").files[0];
+
+const watchUrl = document.getElementById("watchMovieLink").value.trim();
+
+const category = document.getElementById("movieCategory").value;
+
+// HTML में अभी ID movieYear ही रखी गई है
+// लेकिन अब इसमें पूरी Release Date आएगी
+
+const releaseDate = document.getElementById("movieYear").value;
 
 
-    // =================================
-    // MOVIE DATA
-    // =================================
+// =================================
+// VALIDATION
+// =================================
 
-    const title =
-        document.getElementById(
-            "movieName"
-        ).value.trim();
+if (
+    !title ||
+    !description ||
+    !posterFile ||
+    !trailerFile ||
+    !watchUrl ||
+    !category ||
+    !releaseDate
+) {
 
+    status.style.display = "block";
 
-    const description =
-        document.getElementById(
-            "movieDescription"
-        ).value.trim();
+    status.innerHTML =
+        "❌ Please fill all required movie fields.";
 
+    return;
 
-    const posterFile =
-        document.getElementById(
-            "moviePoster"
-        ).files[0];
-
-
-    const trailerFile =
-        document.getElementById(
-            "movieTrailer"
-        ).files[0];
+}
 
 
-    const watchUrl =
-        document.getElementById(
-            "watchMovieLink"
-        ).value.trim();
+// =================================
+// RELEASE DATE VALIDATION
+// =================================
+
+const selectedDate = new Date(releaseDate + "T00:00:00");
+
+if (
+    Number.isNaN(selectedDate.getTime()) ||
+    selectedDate.toISOString().slice(0, 10) !== releaseDate
+) {
+
+    status.style.display = "block";
+
+    status.innerHTML =
+        "❌ Please select a valid Release Date.";
+
+    return;
+
+}
 
 
-    const category =
-        document.getElementById(
-            "movieCategory"
-        ).value;
+// =================================
+// WATCH URL VALIDATION
+// =================================
+
+try {
+
+    new URL(watchUrl);
+
+} catch (error) {
+
+    status.style.display = "block";
+
+    status.innerHTML =
+        "❌ Please enter a valid Watch Movie link.";
+
+    return;
+
+}
 
 
-    const year =
-        document.getElementById(
-            "movieYear"
-        ).value;
+// =================================
+// GET CAST
+// =================================
+
+const castBoxes = document.querySelectorAll(".cast-box");
+
+const castData = [];
+
+for (const box of castBoxes) {
+
+    const nameInput = box.querySelector(".cast-name");
+
+    const imageInput = box.querySelector(".cast-image");
+
+    const castName = nameInput
+        ? nameInput.value.trim()
+        : "";
+
+    const castImage = imageInput?.files[0];
 
 
-    // =================================
-    // VALIDATION
-    // =================================
+    if (!castName && !castImage) {
+        continue;
+    }
 
-    if (
-        !title ||
-        !description ||
-        !posterFile ||
-        !trailerFile ||
-        !watchUrl ||
-        !category ||
-        !year
-    ) {
 
-        status.style.display =
-            "block";
+    if (!castName) {
 
+        status.style.display = "block";
 
         status.innerHTML =
-            "❌ Please fill all required movie fields.";
-
+            "❌ Please enter Cast Name.";
 
         return;
 
     }
 
 
-    // =================================
-    // WATCH URL VALIDATION
-    // =================================
+    if (!castImage) {
 
-    try {
-
-        new URL(watchUrl);
-
-    } catch (error) {
-
-        status.style.display =
-            "block";
-
+        status.style.display = "block";
 
         status.innerHTML =
-            "❌ Please enter a valid Watch Movie link.";
-
+            "❌ Please select image for " + castName + ".";
 
         return;
 
     }
 
 
+    castData.push({
+        name: castName,
+        file: castImage
+    });
+
+}
+
+
+try {
+
+    saveButton.disabled = true;
+
+    status.style.display = "block";
+
+
     // =================================
-    // GET CAST
+    // POSTER UPLOAD
     // =================================
 
-    const castBoxes =
-        document.querySelectorAll(
-            ".cast-box"
-        );
+    status.innerHTML = "📤 Uploading Poster...";
 
+    const posterUrl = await uploadFile(posterFile);
 
-    const castData = [];
 
+    // =================================
+    // TRAILER UPLOAD
+    // =================================
 
-    for (
-        const box of castBoxes
-    ) {
+    status.innerHTML = "🎬 Uploading Trailer...";
 
-        const nameInput =
-            box.querySelector(
-                ".cast-name"
-            );
+    const trailerUrl = await uploadFile(trailerFile);
 
 
-        const imageInput =
-            box.querySelector(
-                ".cast-image"
-            );
+    // =================================
+    // SAVE MOVIE
+    // =================================
 
+    status.innerHTML = "☁️ Saving Movie...";
 
-        const castName =
-            nameInput
-                ? nameInput.value.trim()
-                : "";
+    const releaseYear = Number(releaseDate.slice(0, 4));
 
+    const {
+        data: movie,
+        error: movieError
+    } = await supabase
+        .from("movies")
+        .insert([
+            {
+                title: title,
 
-        const castImage =
-            imageInput?.files[0];
+                category: category,
 
+                movieyear: releaseYear,
 
-        // दोनों खाली हैं तो skip
-        if (
-            !castName &&
-            !castImage
-        ) {
+                release_date: releaseDate,
 
-            continue;
+                description: description,
 
-        }
+                poster_url: posterUrl,
 
+                trailer_url: trailerUrl,
 
-        // Name missing
-        if (
-            !castName
-        ) {
-
-            status.style.display =
-                "block";
-
-
-            status.innerHTML =
-                "❌ Please enter Cast Name.";
-
-
-            return;
-
-        }
-
-
-        // Image missing
-        if (
-            !castImage
-        ) {
-
-            status.style.display =
-                "block";
-
-
-            status.innerHTML =
-                "❌ Please select image for " +
-                castName +
-                ".";
-
-
-            return;
-
-        }
-
-
-        castData.push({
-            name: castName,
-            file: castImage
-        });
-
-    }
-
-
-    try {
-
-        saveButton.disabled =
-            true;
-
-
-        status.style.display =
-            "block";
-
-
-        // =================================
-        // POSTER
-        // =================================
-
-        status.innerHTML =
-            "📤 Uploading Poster...";
-
-
-        const posterUrl =
-            await uploadFile(
-                posterFile
-            );
-
-
-        // =================================
-        // TRAILER
-        // =================================
-
-        status.innerHTML =
-            "🎬 Uploading Trailer...";
-
-
-        const trailerUrl =
-            await uploadFile(
-                trailerFile
-            );
-
-
-        // =================================
-        // SAVE MOVIE
-        // =================================
-
-        status.innerHTML =
-            "☁️ Saving Movie...";
-
-
-        const {
-            data: movie,
-            error: movieError
-        } =
-            await supabase
-                .from("movies")
-                .insert([
-                    {
-                        title: title,
-
-                        category: category,
-
-                        movieyear:
-                            Number(year),
-
-                        description:
-                            description,
-
-                        poster_url:
-                            posterUrl,
-
-                        trailer_url:
-                            trailerUrl,
-
-                        watch_url:
-                            watchUrl
-                    }
-                ])
-                .select()
-                .single();
-
-
-        if (movieError) {
-
-            throw movieError;
-
-        }
-
-
-        // =================================
-        // UPLOAD CAST
-        // =================================
-
-        for (
-            let i = 0;
-            i < castData.length;
-            i++
-        ) {
-
-            const cast =
-                castData[i];
-
-
-            status.innerHTML =
-                "👤 Uploading Cast " +
-                (i + 1) +
-                " of " +
-                castData.length +
-                "...";
-
-
-            const castImageUrl =
-                await uploadFile(
-                    cast.file
-                );
-
-
-            // =================================
-            // SAVE CAST
-            // =================================
-
-            const {
-                error: castError
-            } =
-                await supabase
-                    .from("movie_cast")
-                    .insert([
-                        {
-                            movie_id:
-                                movie.id,
-
-                            name:
-                                cast.name,
-
-                            image_url:
-                                castImageUrl
-                        }
-                    ]);
-
-
-            if (castError) {
-
-                throw castError;
-
+                watch_url: watchUrl
             }
+        ])
+        .select()
+        .single();
 
-        }
+
+    if (movieError) {
+        throw movieError;
+    }
 
 
-        // =================================
-        // NOTIFICATION
-        // =================================
+    // =================================
+    // UPLOAD CAST
+    // =================================
+
+    for (let i = 0; i < castData.length; i++) {
+
+        const cast = castData[i];
 
         status.innerHTML =
-            "🔔 Creating notification...";
+            "👤 Uploading Cast " +
+            (i + 1) +
+            " of " +
+            castData.length +
+            "...";
 
+        const castImageUrl = await uploadFile(cast.file);
+
+
+        // SAVE CAST
 
         const {
-            error: notificationError
-        } =
-            await supabase
-                .from("notifications")
-                .insert([
-                    {
-                        title:
-                            "🎬 New Movie Added",
+            error: castError
+        } = await supabase
+            .from("movie_cast")
+            .insert([
+                {
+                    movie_id: movie.id,
 
-                        message:
-                            `"${title}" is now available to watch.`,
+                    name: cast.name,
 
-                        movie_id:
-                            movie.id,
-
-                        poster_url:
-                            posterUrl
-                    }
-                ]);
+                    image_url: castImageUrl
+                }
+            ]);
 
 
-        if (notificationError) {
-
-            console.log(
-                "Notification Error:",
-                notificationError
-            );
-
+        if (castError) {
+            throw castError;
         }
 
-
-        // =================================
-        // SUCCESS
-        // =================================
-
-        status.innerHTML =
-            "✅ Movie Added Successfully.";
+    }
 
 
-        // =================================
-        // RESET MOVIE FORM
-        // =================================
+    // =================================
+    // NOTIFICATION
+    // =================================
 
-        document.getElementById(
-            "movieName"
-        ).value = "";
+    status.innerHTML = "🔔 Creating notification...";
 
+    const {
+        error: notificationError
+    } = await supabase
+        .from("notifications")
+        .insert([
+            {
+                title: "🎬 New Movie Added",
 
-        document.getElementById(
-            "movieDescription"
-        ).value = "";
+                message:
+                    `"${title}" is now available to watch.`,
 
+                movie_id: movie.id,
 
-        document.getElementById(
-            "moviePoster"
-        ).value = "";
-
-
-        document.getElementById(
-            "movieTrailer"
-        ).value = "";
-
-
-        document.getElementById(
-            "watchMovieLink"
-        ).value = "";
+                poster_url: posterUrl
+            }
+        ]);
 
 
-        document.getElementById(
-            "movieCategory"
-        ).selectedIndex = 0;
+    if (notificationError) {
 
-
-        document.getElementById(
-            "movieYear"
-        ).value = "";
-
-
-        // =================================
-        // RESET CAST
-        // =================================
-
-        document.getElementById(
-            "castContainer"
-        ).innerHTML = "";
-
-
-        castCounter = 0;
-
-
-    } catch (error) {
-
-        console.error(
-            "Add Movie Error:",
-            error
+        console.log(
+            "Notification Error:",
+            notificationError
         );
 
-
-        status.style.display =
-            "block";
-
-
-        status.innerHTML =
-            "❌ Upload Failed: " +
-            error.message;
-
-
-    } finally {
-
-        saveButton.disabled =
-            false;
-
     }
+
+
+    // =================================
+    // SUCCESS
+    // =================================
+
+    status.innerHTML = "✅ Movie Added Successfully!";
+
+
+    // =================================
+    // RESET FORM
+    // =================================
+
+    document.getElementById("movieName").value = "";
+
+    document.getElementById("movieDescription").value = "";
+
+    document.getElementById("moviePoster").value = "";
+
+    document.getElementById("movieTrailer").value = "";
+
+    document.getElementById("watchMovieLink").value = "";
+
+    document.getElementById("movieCategory").selectedIndex = 0;
+
+    document.getElementById("movieYear").value = "";
+
+
+    // RESET CAST
+
+    document.getElementById("castContainer").innerHTML = "";
+
+    castCounter = 0;
+
+
+} catch (error) {
+
+    console.error("Add Movie Error:", error);
+
+    status.style.display = "block";
+
+    status.innerHTML =
+        "❌ Upload Failed: " + error.message;
+
+} finally {
+
+    saveButton.disabled = false;
+
+}
 
 };
