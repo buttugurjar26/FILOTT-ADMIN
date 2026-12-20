@@ -1,72 +1,48 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Trending Movies | FILMY OTT</title>
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Trending Movies | FILMY OTT</title>
 
 <link rel="stylesheet" href="trending-movies.css">
 
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
-</head>
-
-
-<body>
-
-
+</head><body><!-- HEADER -->
 <header class="header">
 
-<div class="brand">
+    <div class="brand">
 
-<img src="logo-192.png">
+        <img src="logo-192.png" alt="FILMY OTT">
 
-<div>
+        <div>
+            <h2>FILMY OTT</h2>
+            <p>Trending Movies</p>
+        </div>
 
-<h2>Trending Movies</h2>
+    </div>
 
-<p>Manage Trending Section</p>
-
-</div>
-
-</div>
-
-
-<button class="logout-btn" onclick="history.back()">
-
-<i class="fa-solid fa-arrow-left"></i>
-
-Back
-
-</button>
-
+    <button class="logout-btn" onclick="history.back()">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back
+    </button>
 
 </header>
 
+<!-- TRENDING MOVIES SECTION -->
+<section class="banner-manager">
 
+    <h2 class="section-title">
+        🔥 Select Trending Movies
+    </h2>
 
+    <div id="movieList" class="movie-grid">
 
-<section class="movies">
+        <p class="loading-text">Loading Movies...</p>
 
-<h2>🔥 Select Trending Movies</h2>
-
-
-<div id="movieList" class="movie-grid">
-
-</div>
-
+    </div>
 
 </section>
 
-
-
+<!-- TRENDING MOVIES JS -->
 <script type="module" src="trending-movies.js"></script>
 
-
-</body>
-
-</html>
+</body></html>
