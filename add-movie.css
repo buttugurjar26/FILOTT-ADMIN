@@ -1,599 +1,486 @@
 /* =========================================
-   FILMY OTT - ADD MOVIE
-   PREMIUM CREAM + GOLD THEME
+FILMY OTT - ADD MOVIE
+PREMIUM GOLDEN DASHBOARD THEME
 ========================================= */
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  }
 
-
-/* =========================================
-   BODY
-========================================= */
+/* BODY */
 
 body {
-    background: linear-gradient(
-        180deg,
-        #FFF4C2 0%,
-        #FFD54F 45%,
-        #D4AF37 100%
-    );
+background: linear-gradient(
+180deg,
+#FFF4C2 0%,
+#FFD54F 45%,
+#D4AF37 100%
+);
 
-    min-height: 100vh;
-    padding-bottom: 90px;
-    color: #3E2723;
+min-height: 100vh;
+padding-bottom: 90px;
+color: #3E2723;
+
 }
 
-
-/* =========================================
-   ADMIN HEADER
-========================================= */
+/* HEADER */
 
 .admin-header {
-    height: 70px;
+height: 70px;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 12px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
+background: rgba(255, 255, 255, 0.35);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid #D4AF37;
 
-    background: rgba(255, 255, 255, 0.35);
-
-    backdrop-filter: blur(10px);
-
-    border-bottom: 1px solid #d4af37;
 }
 
 .admin-header i {
-    font-size: 28px;
-    color: #6b4300;
+font-size: 28px;
+color: #6b4300;
 }
 
 .admin-header h2 {
-    color: #5b3500;
-    font-size: 22px;
-    font-weight: 800;
+color: #5b3500;
+font-size: 22px;
+font-weight: 800;
 }
 
-
-/* =========================================
-   MAIN CONTAINER
-========================================= */
+/* MAIN CONTAINER - DASHBOARD GOLD */
 
 .add-container {
-    margin: 20px;
-    padding: 20px;
+margin: 20px;
+padding: 20px;
 
-    background: rgba(255, 255, 255, 0.5);
+background: linear-gradient(
+    180deg,
+    #FFD54F 0%,
+    #FFC107 50%,
+    #E5A900 100%
+);
 
-    border-radius: 20px;
+border: 1.5px solid #8B6508;
+border-radius: 20px;
 
-    box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.2);
+box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
 }
 
-
-/* =========================================
-   INPUTS
-========================================= */
+/* INPUTS */
 
 input,
 textarea,
 select {
-    width: 100%;
+width: 100%;
+padding: 14px;
+margin-bottom: 15px;
 
-    padding: 14px;
-    margin-bottom: 15px;
+border: 1.5px solid rgba(139, 101, 8, 0.25);
+outline: none;
+border-radius: 15px;
 
-    border: none;
-    outline: none;
+background: #FFF8DC;
 
-    border-radius: 15px;
+font-size: 15px;
+color: #3E2723;
 
-    background: white;
+box-shadow: 0 3px 10px rgba(0,0,0,0.1);
 
-    font-size: 15px;
-    color: #3E2723;
+}
 
-    box-shadow:
-        0 3px 10px rgba(0, 0, 0, 0.1);
+input:focus,
+textarea:focus,
+select:focus {
+border-color: #8B6508;
 }
 
 input::placeholder,
 textarea::placeholder {
-    color: #8d8d8d;
+color: #8d8d8d;
 }
 
 textarea {
-    height: 120px;
-    resize: none;
-    line-height: 1.5;
+height: 120px;
+resize: none;
+line-height: 1.5;
 }
 
-
-/* =========================================
-   LABEL
-========================================= */
+/* LABEL */
 
 label {
-    display: block;
-
-    font-weight: bold;
-    margin-bottom: 8px;
-
-    color: #5b3500;
+display: block;
+font-weight: bold;
+margin-bottom: 8px;
+color: #5b3500;
 }
 
 label small {
-    display: block;
-
-    margin-top: 4px;
-
-    font-size: 13px;
-
-    color: #7a5a00;
-
-    line-height: 1.4;
+display: block;
+margin-top: 4px;
+font-size: 13px;
+color: #7a5a00;
+line-height: 1.4;
 }
 
-
-/* =========================================
-   FILE INPUT
-========================================= */
+/* FILE INPUT */
 
 input[type="file"] {
-    padding: 12px;
-    background: #fff;
-    cursor: pointer;
+padding: 12px;
+background: #FFF8DC;
+cursor: pointer;
 }
 
-
-/* =========================================
-   ALL BUTTONS
-========================================= */
+/* ALL BUTTONS */
 
 button {
-    width: 100%;
+width: 100%;
+padding: 15px;
 
-    padding: 15px;
+border: none;
+outline: none;
+border-radius: 30px;
 
-    border: none;
-    outline: none;
+color: white;
+font-size: 17px;
+font-weight: bold;
+cursor: pointer;
 
-    border-radius: 30px;
+box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+transition: 0.3s;
+position: static;
 
-    color: white;
-
-    font-size: 17px;
-    font-weight: bold;
-
-    cursor: pointer;
-
-    box-shadow:
-        0 5px 15px rgba(0, 0, 0, 0.3);
-
-    transition: 0.3s;
-
-    position: static;
 }
 
 button:hover {
-    background: #734500;
+background: #734500;
 }
 
 button:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
+opacity: 0.7;
+cursor: not-allowed;
 }
 
 button i {
-    margin-right: 8px;
+margin-right: 8px;
 }
 
-
-/* =========================================
-   CAST SECTION
-========================================= */
+/* CAST SECTION */
 
 .cast-section {
-    width: 100%;
-
-    display: block;
-
-    margin-top: 10px;
-    margin-bottom: 25px;
+width: 100%;
+display: block;
+margin-top: 10px;
+margin-bottom: 25px;
 }
-
-
-/* =========================================
-   CAST TITLE
-========================================= */
 
 .cast-section > label {
-    width: 100%;
-
-    margin-bottom: 12px;
-
-    font-size: 16px;
+width: 100%;
+margin-bottom: 12px;
+font-size: 16px;
 }
 
-
-/* =========================================
-   CAST CONTAINER
-========================================= */
+/* CAST CONTAINER */
 
 #castContainer {
-    width: 100%;
-
-    display: flex;
-    flex-direction: column;
-
-    gap: 15px;
-
-    margin: 0 0 15px 0;
-
-    padding: 0;
+width: 100%;
+display: flex;
+flex-direction: column;
+gap: 15px;
+margin: 0 0 15px 0;
+padding: 0;
 }
 
-
-/* =========================================
-   CAST BOX
-========================================= */
+/* CAST BOX - GOLD */
 
 .cast-box {
-    width: 100%;
+width: 100%;
+display: block;
+padding: 15px;
 
-    display: block;
+background: linear-gradient(
+    180deg,
+    #FFF4C2,
+    #FFE082
+);
 
-    padding: 15px;
+border: 1.5px solid #8B6508;
+border-radius: 18px;
 
-    background: rgba(255, 255, 255, 0.75);
+box-shadow: 0 4px 12px rgba(0,0,0,0.12);
 
-    border: 1px solid
-        rgba(212, 175, 55, 0.65);
+animation: castBoxIn 0.25s ease;
 
-    border-radius: 18px;
-
-    box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.12);
-
-    animation: castBoxIn 0.25s ease;
 }
 
-
-/* =========================================
-   CAST BOX HEADER
-========================================= */
+/* CAST BOX HEADER */
 
 .cast-box-header {
-    width: 100%;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: space-between;
-
-    gap: 10px;
-
-    margin-bottom: 12px;
+width: 100%;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+margin-bottom: 12px;
 }
 
 .cast-box-header strong {
-    color: #5b3500;
-    font-size: 16px;
+color: #5b3500;
+font-size: 16px;
 }
 
-
-/* =========================================
-   REMOVE CAST
-========================================= */
+/* REMOVE CAST */
 
 .cast-box .remove-cast-btn {
-    width: auto;
+width: auto;
+padding: 7px 12px;
+margin: 0;
 
-    padding: 7px 12px;
+border-radius: 20px;
+background: #8b2e2e;
+color: #fff;
+font-size: 12px;
 
-    margin: 0;
+box-shadow: 0 3px 8px rgba(0,0,0,0.18);
 
-    border-radius: 20px;
-
-    background: #8b2e2e;
-
-    color: #fff;
-
-    font-size: 12px;
-
-    box-shadow:
-        0 3px 8px rgba(0, 0, 0, 0.18);
 }
 
 .cast-box .remove-cast-btn:hover {
-    background: #6f1f1f;
+background: #6f1f1f;
 }
 
 .cast-box .remove-cast-btn i {
-    margin-right: 4px;
-    font-size: 11px;
+margin-right: 4px;
+font-size: 11px;
 }
 
-
-/* =========================================
-   CAST NAME
-========================================= */
+/* CAST NAME */
 
 .cast-box .cast-name {
-    width: 100%;
-    margin-bottom: 12px;
+width: 100%;
+margin-bottom: 12px;
 }
 
-
-/* =========================================
-   CAST IMAGE LABEL
-========================================= */
+/* CAST IMAGE LABEL */
 
 .cast-box label {
-    font-size: 14px;
-    margin-bottom: 7px;
+font-size: 14px;
+margin-bottom: 7px;
 }
 
-
-/* =========================================
-   CAST IMAGE
-========================================= */
+/* CAST IMAGE */
 
 .cast-box .cast-image {
-    width: 100%;
-    margin-bottom: 0;
-
-    border: 1px solid
-        rgba(212, 175, 55, 0.45);
+width: 100%;
+margin-bottom: 0;
+border: 1px solid rgba(212,175,55,0.45);
 }
 
-
-/* =========================================
-   ADD CAST BUTTON
-========================================= */
+/* ADD CAST BUTTON */
 
 .add-cast-btn {
-    display: block;
+display: block;
+width: 100%;
+padding: 14px;
+margin: 0 0 25px 0;
 
-    width: 100%;
+background: #5b3500;
+color: white;
+border-radius: 30px;
+font-size: 16px;
 
-    padding: 14px;
+box-shadow: 0 5px 14px rgba(91,53,0,0.25);
+position: static;
 
-    margin: 0 0 25px 0;
-
-    background: #5b3500;
-
-    color: white;
-
-    border-radius: 30px;
-
-    font-size: 16px;
-
-    box-shadow:
-        0 5px 14px
-        rgba(91, 53, 0, 0.25);
-
-    position: static;
 }
 
 .add-cast-btn:hover {
-    background: #734500;
+background: #734500;
 }
 
-
-/* =========================================
-   ADD MOVIE BUTTON
-========================================= */
+/* ADD MOVIE BUTTON */
 
 #saveMovieBtn {
-    display: block;
+display: block;
+width: 100%;
+padding: 15px;
+margin: 0;
 
-    width: 100%;
+background: linear-gradient(
+    135deg,
+    #6b4300,
+    #5b3500
+);
 
-    padding: 15px;
+color: white;
+border-radius: 30px;
+position: static;
+clear: both;
 
-    margin: 0;
-
-    background:
-        linear-gradient(
-            135deg,
-            #6b4300,
-            #5b3500
-        );
-
-    color: white;
-
-    border-radius: 30px;
-
-    position: static;
-
-    clear: both;
 }
 
 #saveMovieBtn:hover {
-    background:
-        linear-gradient(
-            135deg,
-            #7d5000,
-            #734500
-        );
+background: linear-gradient(
+135deg,
+#7d5000,
+#734500
+);
 
-    transform: translateY(-1px);
+transform: translateY(-1px);
+
 }
 
-
-/* =========================================
-   UPLOAD STATUS
-========================================= */
+/* UPLOAD STATUS */
 
 #uploadStatus {
-    margin-top: 15px;
+margin-top: 15px;
+padding: 12px;
 
-    padding: 12px;
+border-radius: 12px;
+text-align: center;
+font-size: 15px;
+font-weight: bold;
 
-    border-radius: 12px;
+display: none;
 
-    text-align: center;
+background: #FFF8DC;
+color: #5B3500;
+border: 2px solid #D4AF37;
 
-    font-size: 15px;
+box-shadow: 0 3px 10px rgba(212,175,55,0.25);
 
-    font-weight: bold;
+word-break: break-word;
+line-height: 1.5;
 
-    display: none;
-
-    background: #FFF8DC;
-
-    color: #5B3500;
-
-    border: 2px solid #D4AF37;
-
-    box-shadow:
-        0 3px 10px rgba(212, 175, 55, 0.25);
-
-    word-break: break-word;
-
-    line-height: 1.5;
 }
 
-
-/* =========================================
-   CAST ANIMATION
-========================================= */
+/* CAST ANIMATION */
 
 @keyframes castBoxIn {
-
-    from {
-        opacity: 0;
-        transform: translateY(-8px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+from {
+opacity: 0;
+transform: translateY(-8px);
 }
 
+to {
+    opacity: 1;
+    transform: translateY(0);
+}
 
-/* =========================================
-   MOBILE
-========================================= */
+}
+
+/* MOBILE */
 
 @media (max-width: 480px) {
 
-    .admin-header {
-        height: 65px;
-    }
-
-    .admin-header i {
-        font-size: 24px;
-    }
-
-    .admin-header h2 {
-        font-size: 20px;
-    }
-
-    .add-container {
-        margin: 15px;
-        padding: 17px;
-        border-radius: 18px;
-    }
-
-    input,
-    textarea,
-    select {
-        padding: 13px;
-        border-radius: 14px;
-        font-size: 14px;
-    }
-
-    textarea {
-        height: 115px;
-    }
-
-    label {
-        font-size: 15px;
-    }
-
-    label small {
-        font-size: 12px;
-    }
-
-    button {
-        padding: 14px;
-        font-size: 16px;
-    }
-
-
-    /* CAST */
-
-    .cast-box {
-        padding: 13px;
-        border-radius: 16px;
-    }
-
-    .cast-box-header strong {
-        font-size: 15px;
-    }
-
-    .cast-box .remove-cast-btn {
-        padding: 6px 10px;
-        font-size: 11px;
-    }
-
-    .cast-box .cast-name {
-        font-size: 14px;
-    }
-
-    .cast-box .cast-image {
-        font-size: 13px;
-    }
-
-    .add-cast-btn {
-        margin-bottom: 25px;
-        padding: 13px;
-        font-size: 15px;
-    }
-
-    #saveMovieBtn {
-        margin-top: 0;
-        padding: 14px;
-        font-size: 16px;
-    }
+.admin-header {
+    height: 65px;
 }
 
+.admin-header i {
+    font-size: 24px;
+}
 
-/* =========================================
-   VERY SMALL SCREEN
-========================================= */
+.admin-header h2 {
+    font-size: 20px;
+}
+
+.add-container {
+    margin: 15px;
+    padding: 17px;
+    border-radius: 18px;
+}
+
+input,
+textarea,
+select {
+    padding: 13px;
+    border-radius: 14px;
+    font-size: 14px;
+}
+
+textarea {
+    height: 115px;
+}
+
+label {
+    font-size: 15px;
+}
+
+label small {
+    font-size: 12px;
+}
+
+button {
+    padding: 14px;
+    font-size: 16px;
+}
+
+.cast-box {
+    padding: 13px;
+    border-radius: 16px;
+}
+
+.cast-box-header strong {
+    font-size: 15px;
+}
+
+.cast-box .remove-cast-btn {
+    padding: 6px 10px;
+    font-size: 11px;
+}
+
+.cast-box .cast-name {
+    font-size: 14px;
+}
+
+.cast-box .cast-image {
+    font-size: 13px;
+}
+
+.add-cast-btn {
+    margin-bottom: 25px;
+    padding: 13px;
+    font-size: 15px;
+}
+
+#saveMovieBtn {
+    margin-top: 0;
+    padding: 14px;
+    font-size: 16px;
+}
+
+}
+
+/* VERY SMALL SCREEN */
 
 @media (max-width: 360px) {
 
-    .add-container {
-        margin: 10px;
-        padding: 14px;
-    }
+.add-container {
+    margin: 10px;
+    padding: 14px;
+}
 
-    .admin-header h2 {
-        font-size: 18px;
-    }
+.admin-header h2 {
+    font-size: 18px;
+}
 
-    .cast-box-header {
-        align-items: flex-start;
-    }
+.cast-box-header {
+    align-items: flex-start;
+}
 
-    .cast-box-header strong {
-        font-size: 14px;
-    }
+.cast-box-header strong {
+    font-size: 14px;
+}
 
-    .cast-box .remove-cast-btn {
-        font-size: 10px;
-        padding: 6px 8px;
-    }
+.cast-box .remove-cast-btn {
+    font-size: 10px;
+    padding: 6px 8px;
+}
+
 }
