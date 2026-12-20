@@ -89,7 +89,6 @@ display: flex;
 flex-direction: column;
 justify-content: space-between;
 text-align: center;
-padding: 0;
 }
 
 /* MOVIE INFO */
@@ -98,7 +97,6 @@ padding: 0;
 display: flex;
 flex-direction: column;
 align-items: center;
-gap: 0;
 width: 100%;
 }
 
@@ -114,6 +112,7 @@ border-radius: 0;
 /* MOVIE TITLE */
 
 .movie-info h3 {
+width: 100%;
 font-size: 12px;
 padding: 6px;
 color: #5B3500;
@@ -121,7 +120,6 @@ font-weight: bold;
 white-space: nowrap;
 overflow: hidden;
 text-overflow: ellipsis;
-width: 100%;
 }
 
 /* LATEST ON/OFF BUTTON */
