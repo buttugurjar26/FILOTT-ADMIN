@@ -7,109 +7,92 @@ import { supabase } from "./supabase.js";
 if (
     localStorage.getItem("adminLoggedIn") !== "true" ||
     localStorage.getItem("isAdmin") !== "true"
-){
+) {
     window.location.href = "admin-login.html";
 }
 
-const movieList =
-document.getElementById("movieList");
+const movieList = document.getElementById("movieList");
 
 // ===============================
 // LOAD MOVIES
 // ===============================
 
-async function loadMovies(){
+async function loadMovies() {
 
-    try{
+    try {
 
         const { data: movies, error } = await supabase
-        .from("movies")
-        .select("*")
-        .order("created_at",{ascending:false});
+            .from("movies")
+            .select("*")
+            .order("created_at", { ascending: false });
 
-        if(error){
-
-            throw error;
-
-        }
+        if (error) throw error;
 
         movieList.innerHTML = "";
 
-        if(!movies || movies.length===0){
-
+        if (!movies || movies.length === 0) {
             movieList.innerHTML =
-            "<h2>No Movies Found</h2>";
-
+                "<p class='empty-text'>No Movies Found</p>";
             return;
-
         }
 
-        movies.forEach((movie)=>{
+        movies.forEach((movie) => {
+
+            const isFeatured = Boolean(movie.featured);
 
             movieList.innerHTML += `
 
-            <div class="movie-card">
+                <div class="movie-card">
 
-                <img src="${movie.poster_url || 'logo-192.png'}">
+                    <img src="${movie.poster_url || 'logo-192.png'}">
 
-                <h3>${movie.title}</h3>
+                    <h3>${movie.title}</h3>
 
-                <button
-                onclick="toggleFeatured('${movie.id}', ${movie.featured})">
+                    <button
+                        class="banner-btn ${isFeatured ? 'banner-on' : 'make-banner'}"
+                        onclick="toggleFeatured('${movie.id}', ${isFeatured})">
 
-                ${
-                    movie.featured
-                    ? "⭐ Remove Featured"
-                    : "⭐ Make Featured"
-                }
+                        ${isFeatured ? 'Featured ON' : 'Make Featured'}
 
-                </button>
+                    </button>
 
-            </div>
+                </div>
 
             `;
 
         });
 
-    }
-
-    catch(error){
+    } catch (error) {
 
         console.log(error);
 
         movieList.innerHTML =
-        "❌ Failed to Load Movies";
+            "<p class='empty-text'>❌ Failed to Load Movies</p>";
 
     }
 
 }
 
 // ===============================
-// FEATURE / UNFEATURE MOVIE
+// TOGGLE FEATURED STATUS
 // ===============================
 
-window.toggleFeatured = async function(id, currentStatus){
+window.toggleFeatured = async function (id, currentStatus) {
 
-    try{
+    try {
 
         const { error } = await supabase
-        .from("movies")
-        .update({
-            featured: !currentStatus
-        })
-        .eq("id", id);
+            .from("movies")
+            .update({
+                featured: !currentStatus
+            })
+            .eq("id", id);
 
-        if(error){
-
-            throw error;
-
-        }
+        if (error) throw error;
 
         loadMovies();
 
-    }
-
-    catch(error){
+    } catch (error) {
 
         console.log(error);
 
@@ -118,7 +101,6 @@ window.toggleFeatured = async function(id, currentStatus){
     }
 
 };
-
 
 // ===============================
 // INITIAL LOAD
