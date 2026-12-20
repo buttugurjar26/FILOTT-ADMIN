@@ -177,4 +177,4 @@ if (action === "delete") {
 });
 
 // Start
-loadMovies()l
+loadMovies();
