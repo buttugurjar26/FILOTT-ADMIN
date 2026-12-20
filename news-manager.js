@@ -6,248 +6,245 @@ const newsStatus = document.getElementById("newsStatus");
 
 let editNewsId = null;
 
-
 // ===============================
-// SAVE / UPDATE
+// SAVE / UPDATE NEWS
 // ===============================
 
-newsForm.addEventListener("submit", async (e)=>{
+newsForm.addEventListener("submit", async (e) => {
 
-    e.preventDefault();
+e.preventDefault();
 
-    const title =
-    document.getElementById("newsTitle").value.trim();
+const title =
+document.getElementById("newsTitle").value.trim();
 
-    const type =
-    document.getElementById("newsType").value;
+const type =
+document.getElementById("newsType").value;
 
-    const description =
-    document.getElementById("newsDescription").value.trim();
+const description =
+document.getElementById("newsDescription").value.trim();
 
-    if(title==="" || description===""){
+if (title === "" || description === "") {
 
-        newsStatus.innerHTML="❌ Fill all fields.";
+    newsStatus.innerHTML = "❌ Fill all fields.";
 
-        return;
+    return;
 
-    }
+}
 
-    try{
+try {
 
-        if(editNewsId===null){
+    if (editNewsId === null) {
 
-            const { error } = await supabase
-            .from("news")
-            .insert([{
+        const { error } = await supabase
+        .from("news")
+        .insert([{
+            title,
+            type,
+            description
+        }]);
 
-                title,
-                type,
-                description
-
-            }]);
-
-            if(error) throw error;
-
-            newsStatus.innerHTML =
-            "✅ News Added Successfully.";
-
-        }
-
-        else{
-
-            const { error } = await supabase
-            .from("news")
-            .update({
-
-                title,
-                type,
-                description
-
-            })
-            .eq("id",editNewsId);
-
-            if(error) throw error;
-
-            newsStatus.innerHTML =
-            "✅ News Updated Successfully.";
-
-            editNewsId = null;
-
-            document.querySelector(".save-btn").innerHTML =
-            '<i class="fas fa-save"></i> Save News';
-
-        }
-
-        newsForm.reset();
-
-        loadNews();
-
-    }
-
-    catch(error){
-
-        console.log(error);
+        if (error) throw error;
 
         newsStatus.innerHTML =
-        "❌ "+error.message;
+        "✅ News Added Successfully.";
 
     }
 
-});
+    else {
 
+        const { error } = await supabase
+        .from("news")
+        .update({
+            title,
+            type,
+            description
+        })
+        .eq("id", editNewsId);
+
+        if (error) throw error;
+
+        newsStatus.innerHTML =
+        "✅ News Updated Successfully.";
+
+        editNewsId = null;
+
+        document.querySelector(".save-btn").innerHTML =
+        '<i class="fas fa-save"></i> Save News';
+
+    }
+
+    newsForm.reset();
+
+    await loadNews();
+
+}
+
+catch (error) {
+
+    console.log(error);
+
+    newsStatus.innerHTML =
+    "❌ " + error.message;
+
+}
+
+});
 
 // ===============================
 // LOAD NEWS
 // ===============================
 
-async function loadNews(){
+async function loadNews() {
 
-    newsList.innerHTML="Loading...";
+newsList.innerHTML = "Loading...";
 
-    const { data,error } = await supabase
+const { data, error } = await supabase
+.from("news")
+.select("*")
+.order("created_at", { ascending: false });
 
-    .from("news")
+if (error) {
 
-    .select("*")
+    console.log(error);
 
-    .order("created_at",{ascending:false});
+    newsList.innerHTML = "Failed to load.";
 
-  
-
-    if(error){
-
-        newsList.innerHTML="Failed to load.";
-
-        return;
-
-    }
-
-    newsList.innerHTML="";
-
-    if(data.length===0){
-
-        newsList.innerHTML="<p>No News Available.</p>";
-
-        return;
-
-    }
-
-    data.forEach(item=>{
-
-        newsList.innerHTML += `
-
-        <div class="news-card">
-
-            <h3>${item.title}</h3>
-
-            <small>${item.type}</small>
-
-            <p>${item.description}</p>
-
-            <div class="card-actions">
-
-                <button
-                class="edit-btn"
-                onclick="editNews(${item.id})">
-
-                Edit
-
-                </button>
-
-                <button
-                class="delete-btn"
-                onclick="deleteNews(${item.id})">
-
-                Delete
-
-                </button>
-
-            </div>
-
-        </div>
-
-        `;
-
-    });
+    return;
 
 }
 
-loadNews();
+newsList.innerHTML = "";
 
+if (!data || data.length === 0) {
+
+    newsList.innerHTML =
+    "<p>No News Available.</p>";
+
+    return;
+
+}
+
+data.forEach((item) => {
+
+    const card = document.createElement("div");
+
+    card.className = "news-card";
+
+    const title = document.createElement("h3");
+    title.textContent = item.title;
+
+    const type = document.createElement("small");
+    type.textContent = item.type;
+
+    const description = document.createElement("p");
+    description.textContent = item.description;
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    const editBtn = document.createElement("button");
+    editBtn.className = "edit-btn";
+    editBtn.textContent = "Edit";
+    editBtn.onclick = () => window.editNews(item.id);
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "delete-btn";
+    deleteBtn.textContent = "Delete";
+    deleteBtn.onclick = () => window.deleteNews(item.id);
+
+    actions.appendChild(editBtn);
+    actions.appendChild(deleteBtn);
+
+    card.appendChild(title);
+    card.appendChild(type);
+    card.appendChild(description);
+    card.appendChild(actions);
+
+    newsList.appendChild(card);
+
+});
+
+}
 
 // ===============================
-// DELETE
+// DELETE NEWS
 // ===============================
 
-window.deleteNews = async(id)=>{
+window.deleteNews = async (id) => {
 
-    if(!confirm("Delete this news?")) return;
+if (!confirm("Delete this news?")) return;
 
-    const { error } = await supabase
+const { error } = await supabase
+.from("news")
+.delete()
+.eq("id", id);
 
-    .from("news")
+if (error) {
 
-    .delete()
+    alert(error.message);
 
-    .eq("id",id);
+    return;
 
-    if(error){
+}
 
-        alert(error.message);
+if (editNewsId === id) {
 
-        return;
+    editNewsId = null;
 
-    }
-
-    loadNews();
-
-};
-
-
-// ===============================
-// EDIT
-// ===============================
-
-window.editNews = async(id)=>{
-
-    const { data,error } = await supabase
-
-    .from("news")
-
-    .select("*")
-
-    .eq("id",id)
-
-    .single();
-
-    if(error){
-
-        alert(error.message);
-
-        return;
-
-    }
-
-    editNewsId=id;
-
-    document.getElementById("newsTitle").value =
-    data.title;
-
-    document.getElementById("newsType").value =
-    data.type;
-
-    document.getElementById("newsDescription").value =
-    data.description;
+    newsForm.reset();
 
     document.querySelector(".save-btn").innerHTML =
-    '<i class="fas fa-edit"></i> Update News';
+    '<i class="fas fa-save"></i> Save News';
 
-    window.scrollTo({
+}
 
-        top:0,
-
-        behavior:"smooth"
-
-    });
+await loadNews();
 
 };
+
+// ===============================
+// EDIT NEWS
+// ===============================
+
+window.editNews = async (id) => {
+
+const { data, error } = await supabase
+.from("news")
+.select("*")
+.eq("id", id)
+.single();
+
+if (error) {
+
+    alert(error.message);
+
+    return;
+
+}
+
+editNewsId = id;
+
+document.getElementById("newsTitle").value =
+data.title;
+
+document.getElementById("newsType").value =
+data.type;
+
+document.getElementById("newsDescription").value =
+data.description;
+
+document.querySelector(".save-btn").innerHTML =
+'<i class="fas fa-edit"></i> Update News';
+
+window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+});
+
+};
+
+// ===============================
+// INITIAL LOAD
+// ===============================
+
+loadNews();
