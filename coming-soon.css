@@ -6,13 +6,19 @@
   }
 
 body {
-background: linear-gradient(180deg, #FFF4C2 0%, #FFD54F 45%, #D4AF37 100%);
+background: linear-gradient(
+180deg,
+#FFF4C2 0%,
+#FFD54F 45%,
+#D4AF37 100%
+);
 min-height: 100vh;
 padding-bottom: 30px;
 color: #3E2723;
 }
 
-/* HEADER */
+/* Header */
+
 .header {
 width: 100%;
 padding: 15px;
@@ -46,7 +52,6 @@ font-size: 12px;
 color: #6D4C41;
 }
 
-/* UPLOAD BUTTON */
 .logout-btn {
 border: none;
 padding: 10px 18px;
@@ -57,7 +62,8 @@ cursor: pointer;
 font-weight: bold;
 }
 
-/* MAIN SECTION */
+/* Movie Section */
+
 .banner-manager {
 padding: 15px;
 }
@@ -68,15 +74,22 @@ margin-bottom: 15px;
 font-size: 20px;
 }
 
-/* MOVIE GRID */
+/* Movie Grid */
+
 .movie-grid {
 display: grid;
 grid-template-columns: repeat(3, 1fr);
 gap: 10px;
 }
 
+/* Movie Card */
+
 .movie-card {
-background: linear-gradient(180deg, #FFFDF8 0%, #FFF4C2 100%);
+background: linear-gradient(
+180deg,
+#FFFDF8 0%,
+#FFF4C2 100%
+);
 border: 1.5px solid #5B3500;
 border-radius: 15px;
 overflow: hidden;
@@ -101,7 +114,7 @@ object-fit: cover;
 
 .movie-info h3 {
 font-size: 12px;
-padding: 6px;
+padding: 8px 5px;
 color: #5B3500;
 font-weight: bold;
 white-space: nowrap;
@@ -109,39 +122,21 @@ overflow: hidden;
 text-overflow: ellipsis;
 }
 
-/* RELEASE DATE */
+/* Release Date */
+
 .release-date {
-font-size: 10px;
-color: #6D4C41;
-padding: 5px;
+font-size: 12px;
+color: #5B3500;
+padding: 8px 5px 12px;
 font-weight: bold;
 }
 
-/* TRAILER LINK */
-.trailer-link {
-display: block;
-margin: 5px auto 10px;
-padding: 7px 0;
-width: 90%;
-background: #5B3500;
-color: #fff;
-text-decoration: none;
-border-radius: 20px;
-font-size: 10px;
-font-weight: bold;
-}
+/* Coming Soon Button */
 
-.no-trailer {
-font-size: 10px;
-color: #6D4C41;
-margin: 5px;
-}
-
-/* COMING SOON BUTTON */
 .toggle-btn {
 width: 90%;
 margin: 0 auto 8px;
-padding: 8px 0;
+padding: 10px 0;
 border: none;
 border-radius: 20px;
 font-size: 11px;
@@ -159,11 +154,17 @@ background: #D4AF37;
 color: #FFF;
 }
 
-/* EDIT BUTTON */
+.toggle-btn:disabled {
+opacity: 0.6;
+cursor: not-allowed;
+}
+
+/* Edit Button */
+
 .edit-btn {
 width: 90%;
 margin: 0 auto 8px;
-padding: 7px;
+padding: 10px;
 border: none;
 border-radius: 20px;
 background: #D4AF37;
@@ -172,11 +173,12 @@ font-weight: bold;
 cursor: pointer;
 }
 
-/* DELETE BUTTON */
+/* Delete Button */
+
 .delete-btn {
 width: 90%;
 margin: 0 auto 10px;
-padding: 7px;
+padding: 10px;
 border: none;
 border-radius: 20px;
 background: #8B0000;
@@ -185,7 +187,8 @@ font-weight: bold;
 cursor: pointer;
 }
 
-/* LOADING / EMPTY */
+/* Loading / Empty */
+
 .loading-text,
 .empty-text {
 grid-column: 1 / -1;
@@ -195,11 +198,13 @@ color: #5B3500;
 padding: 20px;
 }
 
-/* MOBILE */
+/* Mobile */
+
 @media(max-width: 480px) {
+
 .movie-grid {
-grid-template-columns: repeat(3, 1fr);
-gap: 8px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
 }
 
 .movie-info img {
@@ -210,11 +215,15 @@ gap: 8px;
     font-size: 11px;
 }
 
+.release-date {
+    font-size: 10px;
+}
+
 .toggle-btn,
 .edit-btn,
 .delete-btn {
     font-size: 10px;
-    padding: 6px 0;
+    padding: 8px 0;
 }
 
 }
