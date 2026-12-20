@@ -4,11 +4,24 @@ const movieList = document.getElementById("movieList");
 
 let moviesList = [];
 
-// LOAD UPCOMING MOVIES
+// Date Format: YYYY-MM-DD to DD-MM-YYYY
+function formatDate(dateString) {
+if (!dateString) return "Date not added";
+
+const parts = dateString.split("-");
+
+if (parts.length !== 3) return dateString;
+
+return `${parts[2]}-${parts[1]}-${parts[0]}`;
+
+}
+
+// Load Upcoming Movies
 async function loadMovies() {
 
-movieList.innerHTML =
-    `<p class="loading-text">Loading Movies...</p>`;
+movieList.innerHTML = `
+    <p class="loading-text">Loading Movies...</p>
+`;
 
 const { data, error } = await supabase
     .from("movies")
@@ -18,17 +31,21 @@ const { data, error } = await supabase
 
 if (error) {
     console.error(error);
-    movieList.innerHTML =
-        `<p class="empty-text">❌ Failed to load movies.</p>`;
+
+    movieList.innerHTML = `
+        <p class="empty-text">❌ Failed to load movies.</p>
+    `;
     return;
 }
 
 moviesList = data || [];
+
 movieList.innerHTML = "";
 
 if (moviesList.length === 0) {
-    movieList.innerHTML =
-        `<p class="empty-text">No Upcoming Movies Found</p>`;
+    movieList.innerHTML = `
+        <p class="empty-text">No Upcoming Movies Found</p>
+    `;
     return;
 }
 
@@ -37,6 +54,7 @@ moviesList.forEach(movie => {
     const isComingSoon = Boolean(movie.coming_soon);
 
     const card = document.createElement("div");
+
     card.className = "movie-card";
 
     card.innerHTML = `
@@ -50,50 +68,42 @@ moviesList.forEach(movie => {
             <h3>${movie.title || "Movie"}</h3>
 
             <p class="release-date">
-                📅 ${movie.release_date || "Date not added"}
+                📅 ${formatDate(movie.release_date)}
             </p>
-
-            ${
-                movie.trailer_url
-                ? `<a class="trailer-link"
-                    href="${movie.trailer_url}"
-                    target="_blank">
-                    ▶ Watch Trailer
-                   </a>`
-                : `<span class="no-trailer">Trailer Not Added</span>`
-            }
 
         </div>
 
         <button
             class="toggle-btn ${isComingSoon ? 'toggle-on' : 'toggle-off'}"
             data-action="toggle"
-            data-id="${movie.id}">
+            data-id="${movie.id}"
+        >
             ${isComingSoon ? "Coming Soon ON" : "Coming Soon OFF"}
         </button>
 
         <button
             class="edit-btn"
             data-action="edit"
-            data-id="${movie.id}">
+            data-id="${movie.id}"
+        >
             ✏️ Edit
         </button>
 
         <button
             class="delete-btn"
             data-action="delete"
-            data-id="${movie.id}">
+            data-id="${movie.id}"
+        >
             🗑️ Delete
         </button>
     `;
 
     movieList.appendChild(card);
-
 });
 
 }
 
-// BUTTON ACTIONS
+// Button Actions
 movieList.addEventListener("click", async (event) => {
 
 const button = event.target.closest("button[data-action]");
@@ -110,8 +120,10 @@ const movie = moviesList.find(
 if (!movie) return;
 
 
-// COMING SOON ON/OFF
+// Coming Soon ON / OFF
 if (action === "toggle") {
+
+    button.disabled = true;
 
     const { error } = await supabase
         .from("movies")
@@ -122,6 +134,7 @@ if (action === "toggle") {
 
     if (error) {
         alert("❌ " + error.message);
+        button.disabled = false;
         return;
     }
 
@@ -129,16 +142,15 @@ if (action === "toggle") {
 }
 
 
-// EDIT MOVIE
+// Edit Movie
 if (action === "edit") {
 
     window.location.href =
         `add-coming-soon.html?id=${encodeURIComponent(id)}`;
-
 }
 
 
-// DELETE MOVIE
+// Delete Movie
 if (action === "delete") {
 
     const confirmDelete = confirm(
@@ -164,5 +176,5 @@ if (action === "delete") {
 
 });
 
-// INITIAL LOAD
+// Start
 loadMovies();
