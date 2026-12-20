@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Add Upcoming Movie | FILMY OTT</title>
+
+<link rel="stylesheet" href="add-coming-soon.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+</head><body><!-- HEADER -->
+<header class="header">
+
+    <div class="brand">
+        <img src="logo-192.png" alt="FILMY OTT">
+
+        <div>
+            <h2>FILMY OTT</h2>
+            <p>Upcoming Movie Upload</p>
+        </div>
+    </div>
+
+    <button class="back-btn" onclick="location.href='coming-soon.html'">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back
+    </button>
+
+</header>
+
+<!-- UPLOAD FORM -->
+<section class="upload-section">
+
+    <h2 class="section-title" id="formHeading">
+        🎬 Add Upcoming Movie
+    </h2>
+
+    <div class="upload-form">
+
+        <!-- MOVIE NAME -->
+        <label for="movieTitle">Movie Name</label>
+        <input
+            type="text"
+            id="movieTitle"
+            placeholder="Enter Movie Name"
+            required
+        >
+
+        <!-- POSTER UPLOAD -->
+        <label for="moviePoster">Movie Poster Upload</label>
+        <input
+            type="file"
+            id="moviePoster"
+            accept="image/*"
+        >
+
+        <p id="posterStatus" class="upload-status">
+            No Poster Selected
+        </p>
+
+        <!-- TRAILER UPLOAD -->
+        <label for="movieTrailer">Trailer Upload</label>
+        <input
+            type="file"
+            id="movieTrailer"
+            accept="video/*"
+        >
+
+        <p id="trailerStatus" class="upload-status">
+            No Trailer Selected
+        </p>
+
+        <!-- RELEASE DATE -->
+        <label for="releaseDate">Release Date</label>
+        <input
+            type="date"
+            id="releaseDate"
+            required
+        >
+
+        <!-- SAVE BUTTON -->
+        <button type="button" id="saveComingSoonBtn">
+            <i class="fa-solid fa-plus"></i>
+            Add Coming Soon Movie
+        </button>
+
+    </div>
+
+</section>
+
+<script type="module" src="add-coming-soon.js"></script>
+
+</body></html>
