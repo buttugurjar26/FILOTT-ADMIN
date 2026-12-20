@@ -2,59 +2,51 @@
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
+    <title>Featured Movies | FILMY OTT</title>
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>Featured Movies | FILMY OTT</title>
-
-<link rel="stylesheet"
-href="featured-movies.css">
-
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-rel="stylesheet">
-
+    <link rel="stylesheet" href="featured-movies.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 </head>
 
 <body>
 
-<header class="header">
+    <!-- HEADER -->
+    <header class="header">
 
-<div class="brand">
+        <div class="brand">
+            <img src="logo-192.png" alt="FILMY OTT">
 
-<img src="logo-192.png">
+            <div>
+                <h2>FILMY OTT</h2>
+                <p>Featured Movies</p>
+            </div>
+        </div>
 
-<div>
+        <button class="logout-btn" onclick="history.back()">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back
+        </button>
 
-<h2>FILMY OTT</h2>
+    </header>
 
-<p>Featured Movies</p>
+    <!-- FEATURED MOVIES SECTION -->
+    <section class="banner-manager">
 
-</div>
+        <h2 class="section-title">
+            ⭐ Select Featured Movies
+        </h2>
 
-</div>
+        <div id="movieList" class="movie-grid">
+            <p class="loading-text">Loading Movies...</p>
+        </div>
 
-<button class="logout-btn"
-onclick="history.back()">
+    </section>
 
-<i class="fa-solid fa-arrow-left"></i>
-
-Back
-
-</button>
-
-</header>
-
-<section id="movieList">
-
-Loading Movies...
-
-</section>
-
-<script type="module"
-src="featured-movies.js"></script>
+    <!-- JAVASCRIPT -->
+    <script type="module" src="featured-movies.js"></script>
 
 </body>
 
