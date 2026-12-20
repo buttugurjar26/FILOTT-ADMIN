@@ -1,61 +1,69 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Coming Soon | FILMY OTT</title>
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Coming Soon | FILMY OTT</title>
 
 <link rel="stylesheet" href="coming-soon.css">
-
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
-</head>
-
-<body>
-
+</head><body><!-- HEADER -->
 <header class="header">
 
-<div class="brand">
+    <div class="brand">
+        <img src="logo-192.png" alt="FILMY OTT">
 
-<img src="logo-192.png" alt="FILMY OTT">
+        <div>
+            <h2>FILMY OTT</h2>
+            <p>Coming Soon Manager</p>
+        </div>
+    </div>
 
-<div>
-
-<h2>Coming Soon</h2>
-
-<p>Upcoming Movies</p>
-
-</div>
-
-</div>
-
-<button class="logout-btn" onclick="history.back()">
-
-<i class="fa-solid fa-arrow-left"></i>
-
-Back
-
-</button>
+    <button class="logout-btn" onclick="history.back()">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back
+    </button>
 
 </header>
 
+<!-- MAIN SECTION -->
+<section class="banner-manager">
 
-<section class="movies">
+    <h2 class="section-title">
+        🎬 Add Upcoming Movie
+    </h2>
 
-<h2>🎬 Select Coming Soon Movies</h2>
+    <!-- ADD MOVIE FORM -->
+    <div class="coming-soon-form">
 
-<div id="movieList" class="movie-grid">
+        <label for="movieTitle">Movie Name</label>
+        <input type="text" id="movieTitle" placeholder="Enter Movie Name">
 
-</div>
+        <label for="moviePoster">Movie Poster Upload</label>
+        <input type="file" id="moviePoster" accept="image/*">
+
+        <label for="movieTrailer">Trailer Upload</label>
+        <input type="file" id="movieTrailer" accept="video/*">
+
+        <label for="releaseDate">Release Date</label>
+        <input type="date" id="releaseDate">
+
+        <button type="button" id="saveComingSoonBtn">
+            <i class="fa-solid fa-plus"></i>
+            Add Coming Soon Movie
+        </button>
+
+    </div>
+
+    <!-- MOVIES LIST -->
+    <h2 class="section-title">
+        🟡 Coming Soon Movies
+    </h2>
+
+    <div id="movieList" class="movie-grid">
+        <p class="loading-text">Loading Movies...</p>
+    </div>
 
 </section>
 
 <script type="module" src="coming-soon.js"></script>
 
-</body>
-
-</html>
+</body></html>
