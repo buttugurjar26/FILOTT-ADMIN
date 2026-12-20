@@ -46,6 +46,7 @@ font-size: 12px;
 color: #6D4C41;
 }
 
+/* UPLOAD BUTTON */
 .logout-btn {
 border: none;
 padding: 10px 18px;
@@ -64,52 +65,7 @@ padding: 15px;
 .section-title {
 color: #5B3500;
 margin-bottom: 15px;
-margin-top: 20px;
 font-size: 20px;
-}
-
-/* ADD MOVIE FORM */
-.coming-soon-form {
-background: linear-gradient(180deg, #FFFDF8 0%, #FFF4C2 100%);
-border: 1.5px solid #5B3500;
-border-radius: 15px;
-padding: 15px;
-box-shadow: 0 5px 15px rgba(0, 0, 0, .18);
-display: flex;
-flex-direction: column;
-gap: 10px;
-}
-
-.coming-soon-form label {
-color: #5B3500;
-font-size: 13px;
-font-weight: bold;
-}
-
-.coming-soon-form input {
-width: 100%;
-padding: 11px;
-border: 1px solid #D4AF37;
-border-radius: 8px;
-background: #FFFDF8;
-color: #3E2723;
-outline: none;
-}
-
-.coming-soon-form input:focus {
-border-color: #5B3500;
-}
-
-#saveComingSoonBtn {
-width: 100%;
-padding: 12px;
-border: none;
-border-radius: 25px;
-background: #D4AF37;
-color: #fff;
-font-weight: bold;
-cursor: pointer;
-margin-top: 8px;
 }
 
 /* MOVIE GRID */
@@ -153,65 +109,11 @@ overflow: hidden;
 text-overflow: ellipsis;
 }
 
-/* COMING SOON BUTTON */
-.toggle-btn {
-width: 90%;
-margin: 0 auto 10px auto;
-padding: 8px 0;
-border: none;
-border-radius: 20px;
-font-size: 11px;
-font-weight: bold;
-cursor: pointer;
-transition: all 0.2s ease;
-}
-
-.toggle-on {
-background: #5B3500;
-color: #FFF;
-}
-
-.toggle-off {
-background: #D4AF37;
-color: #FFF;
-}
-
-/* LOADING / EMPTY */
-.loading-text,
-.empty-text {
-grid-column: 1 / -1;
-text-align: center;
-font-weight: bold;
-color: #5B3500;
-padding: 20px;
-}
-
-@media(max-width: 480px) {
-.movie-grid {
-grid-template-columns: repeat(3, 1fr);
-gap: 8px;
-}
-
-.movie-info img {
-    height: 140px;
-}
-
-.movie-info h3 {
-    font-size: 11px;
-}
-
-.toggle-btn {
-    font-size: 10px;
-    padding: 6px 0;
-}
-
-}
-
 /* RELEASE DATE */
 .release-date {
 font-size: 10px;
 color: #6D4C41;
-padding: 3px;
+padding: 5px;
 font-weight: bold;
 }
 
@@ -229,11 +131,32 @@ font-size: 10px;
 font-weight: bold;
 }
 
-/* NO TRAILER */
 .no-trailer {
 font-size: 10px;
 color: #6D4C41;
 margin: 5px;
+}
+
+/* COMING SOON BUTTON */
+.toggle-btn {
+width: 90%;
+margin: 0 auto 8px;
+padding: 8px 0;
+border: none;
+border-radius: 20px;
+font-size: 11px;
+font-weight: bold;
+cursor: pointer;
+}
+
+.toggle-on {
+background: #5B3500;
+color: #FFF;
+}
+
+.toggle-off {
+background: #D4AF37;
+color: #FFF;
 }
 
 /* EDIT BUTTON */
@@ -262,8 +185,36 @@ font-weight: bold;
 cursor: pointer;
 }
 
-/* DISABLED SAVE BUTTON */
-#saveComingSoonBtn:disabled {
-opacity: 0.6;
-cursor: not-allowed;
+/* LOADING / EMPTY */
+.loading-text,
+.empty-text {
+grid-column: 1 / -1;
+text-align: center;
+font-weight: bold;
+color: #5B3500;
+padding: 20px;
+}
+
+/* MOBILE */
+@media(max-width: 480px) {
+.movie-grid {
+grid-template-columns: repeat(3, 1fr);
+gap: 8px;
+}
+
+.movie-info img {
+    height: 140px;
+}
+
+.movie-info h3 {
+    font-size: 11px;
+}
+
+.toggle-btn,
+.edit-btn,
+.delete-btn {
+    font-size: 10px;
+    padding: 6px 0;
+}
+
 }
