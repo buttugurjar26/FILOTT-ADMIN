@@ -17,45 +17,18 @@
         </div>
     </div>
 
-    <button class="logout-btn" onclick="history.back()">
-        <i class="fa-solid fa-arrow-left"></i>
-        Back
+    <button class="logout-btn" onclick="location.href='add-coming-soon.html'">
+        <i class="fa-solid fa-plus"></i>
+        Upload
     </button>
 
 </header>
 
-<!-- MAIN SECTION -->
+<!-- COMING SOON MOVIES -->
 <section class="banner-manager">
 
     <h2 class="section-title">
-        🎬 Add Upcoming Movie
-    </h2>
-
-    <!-- ADD MOVIE FORM -->
-    <div class="coming-soon-form">
-
-        <label for="movieTitle">Movie Name</label>
-        <input type="text" id="movieTitle" placeholder="Enter Movie Name">
-
-        <label for="moviePoster">Movie Poster Upload</label>
-        <input type="file" id="moviePoster" accept="image/*">
-
-        <label for="movieTrailer">Trailer Upload</label>
-        <input type="file" id="movieTrailer" accept="video/*">
-
-        <label for="releaseDate">Release Date</label>
-        <input type="date" id="releaseDate">
-
-        <button type="button" id="saveComingSoonBtn">
-            <i class="fa-solid fa-plus"></i>
-            Add Coming Soon Movie
-        </button>
-
-    </div>
-
-    <!-- MOVIES LIST -->
-    <h2 class="section-title">
-        🟡 Coming Soon Movies
+        🎬 Coming Soon Movies
     </h2>
 
     <div id="movieList" class="movie-grid">
