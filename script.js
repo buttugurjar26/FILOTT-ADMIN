@@ -1,20 +1,19 @@
 // =====================================
-// FILMY OTT SPLASH CONTROL
+// FILOTT ADMIN SPLASH CONTROL
 // =====================================
 
 // CREATOR NAME ANIMATION
 document.addEventListener("DOMContentLoaded", function () {
 
-    const creatorLetters = document.querySelectorAll(
-        ".creator-letters span"
-    );
+const creatorLetters = document.querySelectorAll(
+    ".creator-letters span"
+);
 
-    creatorLetters.forEach(function (letter) {
-        letter.style.animationPlayState = "running";
-    });
-
+creatorLetters.forEach(function (letter) {
+    letter.style.animationPlayState = "running";
 });
 
+});
 
 // =====================================
 // SPLASH SCREEN TIMER
@@ -22,31 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 setTimeout(function () {
 
-    // Redirect to Home Page
-    window.location.href = "admin-login.html";
+// Redirect to Admin Login Page
+window.location.href = "admin-login.html";
 
 }, 5000);
-
-
-// =====================================
-// PROFILE AVATAR
-// =====================================
-
-const headerProfile = document.getElementById("headerProfile");
-
-if (headerProfile) {
-
-    const isLoggedIn = localStorage.getItem("isLoggedIn");
-    const userAvatar = localStorage.getItem("userAvatar");
-
-    if (isLoggedIn === "true" && userAvatar) {
-
-        headerProfile.src = userAvatar;
-
-    } else {
-
-        headerProfile.src = "default-profile.png";
-
-    }
-
-}
