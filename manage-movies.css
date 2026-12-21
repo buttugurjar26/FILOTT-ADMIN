@@ -28,47 +28,41 @@ color: #3E2723;
 /* HEADER - GOLDEN ADMIN STYLE */
 
 .header {
-width: 100%;
-min-height: 85px;
+    width: 100%;
+    min-height: 85px;
 
-display: flex;
-align-items: center;
-justify-content: center;
-gap: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-background: linear-gradient(
-    180deg,
-    #FFD54F 0%,
-    #FFC107 50%,
-    #E5A900 100%
-);
+    background: linear-gradient(
+        180deg,
+        #FFD54F 0%,
+        #FFC107 50%,
+        #E5A900 100%
+    );
 
-border: 1.5px solid #8B6508;
-box-shadow: 0 3px 8px rgba(91, 53, 0, 0.20);
+    border: 1.5px solid #8B6508;
+    box-shadow: 0 3px 8px rgba(91, 53, 0, 0.20);
 
-position: sticky;
-top: 0;
-z-index: 999;
-
+    position: sticky;
+    top: 0;
+    z-index: 999;
 }
 
 .header h1 {
-display: flex;
-align-items: center;
-justify-content: center;
-gap: 15px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
 
-color: #5B3500;
-font-size: 32px;
-font-weight: 900;
-letter-spacing: 1.5px;
-text-align: center;
-
-}
-
-.header h1 i {
-font-size: 35px;
-color: #5B3500;
+    color: #5B3500;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-align: center;
+    margin: 0;
 }
 
 /* ==========================================
