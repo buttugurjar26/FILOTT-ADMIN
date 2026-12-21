@@ -51,19 +51,13 @@ castBox.className = "cast-box";
 castBox.dataset.castId = castCounter;
 
 castBox.innerHTML = `
-
     <div class="cast-box-header">
-
         <strong>Cast ${castCounter}</strong>
 
-        <button
-            type="button"
-            class="remove-cast-btn"
-        >
+        <button type="button" class="remove-cast-btn">
             <i class="fa-solid fa-trash"></i>
             Remove
         </button>
-
     </div>
 
     <input
@@ -79,7 +73,6 @@ castBox.innerHTML = `
         class="cast-image"
         accept="image/*"
     >
-
 `;
 
 container.appendChild(castBox);
@@ -87,11 +80,8 @@ container.appendChild(castBox);
 const removeBtn = castBox.querySelector(".remove-cast-btn");
 
 removeBtn.addEventListener("click", function () {
-
     castBox.remove();
-
     updateCastNumbers();
-
 });
 
 }
@@ -127,9 +117,7 @@ const addCastBtn = document.getElementById("addCastBtn");
 if (addCastBtn) {
 
     addCastBtn.addEventListener("click", function () {
-
         addCastBox();
-
     });
 
 }
@@ -145,7 +133,6 @@ window.saveMovie = async function () {
 const status = document.getElementById("uploadStatus");
 
 const saveButton = document.getElementById("saveMovieBtn");
-
 
 // =================================
 // MOVIE DATA
@@ -163,14 +150,10 @@ const watchUrl = document.getElementById("watchMovieLink").value.trim();
 
 const category = document.getElementById("movieCategory").value;
 
-// HTML में अभी ID movieYear ही रखी गई है
-// लेकिन अब इसमें पूरी Release Date आएगी
-
 const releaseDate = document.getElementById("movieYear").value;
 
-
 // =================================
-// VALIDATION
+// REQUIRED FIELD VALIDATION
 // =================================
 
 if (
@@ -185,34 +168,51 @@ if (
 
     status.style.display = "block";
 
-    status.innerHTML =
-        "❌ Please fill all required movie fields.";
+    status.innerHTML = "❌ Please fill all required movie fields.";
 
     return;
-
 }
-
 
 // =================================
 // RELEASE DATE VALIDATION
 // =================================
 
-const selectedDate = new Date(releaseDate + "T00:00:00");
+// Date format: YYYY-MM-DD
+// Past and future dates both allowed.
+
+const dateParts = releaseDate.split("-");
+
+const validDateFormat =
+    dateParts.length === 3 &&
+    /^\d{4}-\d{2}-\d{2}$/.test(releaseDate);
+
+if (!validDateFormat) {
+
+    status.style.display = "block";
+
+    status.innerHTML = "❌ Please select a valid Release Date.";
+
+    return;
+}
+
+const year = Number(dateParts[0]);
+const month = Number(dateParts[1]);
+const day = Number(dateParts[2]);
+
+const checkDate = new Date(year, month - 1, day);
 
 if (
-    Number.isNaN(selectedDate.getTime()) ||
-    selectedDate.toISOString().slice(0, 10) !== releaseDate
+    checkDate.getFullYear() !== year ||
+    checkDate.getMonth() !== month - 1 ||
+    checkDate.getDate() !== day
 ) {
 
     status.style.display = "block";
 
-    status.innerHTML =
-        "❌ Please select a valid Release Date.";
+    status.innerHTML = "❌ Please select a valid Release Date.";
 
     return;
-
 }
-
 
 // =================================
 // WATCH URL VALIDATION
@@ -220,19 +220,20 @@ if (
 
 try {
 
-    new URL(watchUrl);
+    const parsedUrl = new URL(watchUrl);
+
+    if (!["http:", "https:"].includes(parsedUrl.protocol)) {
+        throw new Error("Invalid URL");
+    }
 
 } catch (error) {
 
     status.style.display = "block";
 
-    status.innerHTML =
-        "❌ Please enter a valid Watch Movie link.";
+    status.innerHTML = "❌ Please enter a valid Watch Movie link.";
 
     return;
-
 }
-
 
 // =================================
 // GET CAST
@@ -254,35 +255,27 @@ for (const box of castBoxes) {
 
     const castImage = imageInput?.files[0];
 
-
     if (!castName && !castImage) {
         continue;
     }
-
 
     if (!castName) {
 
         status.style.display = "block";
 
-        status.innerHTML =
-            "❌ Please enter Cast Name.";
+        status.innerHTML = "❌ Please enter Cast Name.";
 
         return;
-
     }
-
 
     if (!castImage) {
 
         status.style.display = "block";
 
-        status.innerHTML =
-            "❌ Please select image for " + castName + ".";
+        status.innerHTML = "❌ Please select image for " + castName + ".";
 
         return;
-
     }
-
 
     castData.push({
         name: castName,
@@ -291,13 +284,11 @@ for (const box of castBoxes) {
 
 }
 
-
 try {
 
     saveButton.disabled = true;
 
     status.style.display = "block";
-
 
     // =================================
     // POSTER UPLOAD
@@ -307,7 +298,6 @@ try {
 
     const posterUrl = await uploadFile(posterFile);
 
-
     // =================================
     // TRAILER UPLOAD
     // =================================
@@ -316,14 +306,13 @@ try {
 
     const trailerUrl = await uploadFile(trailerFile);
 
-
     // =================================
     // SAVE MOVIE
     // =================================
 
     status.innerHTML = "☁️ Saving Movie...";
 
-    const releaseYear = Number(releaseDate.slice(0, 4));
+    const releaseYear = year;
 
     const {
         data: movie,
@@ -352,11 +341,9 @@ try {
         .select()
         .single();
 
-
     if (movieError) {
         throw movieError;
     }
-
 
     // =================================
     // UPLOAD CAST
@@ -375,9 +362,6 @@ try {
 
         const castImageUrl = await uploadFile(cast.file);
 
-
-        // SAVE CAST
-
         const {
             error: castError
         } = await supabase
@@ -392,13 +376,11 @@ try {
                 }
             ]);
 
-
         if (castError) {
             throw castError;
         }
 
     }
-
 
     // =================================
     // NOTIFICATION
@@ -423,7 +405,6 @@ try {
             }
         ]);
 
-
     if (notificationError) {
 
         console.log(
@@ -433,13 +414,11 @@ try {
 
     }
 
-
     // =================================
     // SUCCESS
     // =================================
 
     status.innerHTML = "✅ Movie Added Successfully!";
-
 
     // =================================
     // RESET FORM
@@ -459,13 +438,9 @@ try {
 
     document.getElementById("movieYear").value = "";
 
-
-    // RESET CAST
-
     document.getElementById("castContainer").innerHTML = "";
 
     castCounter = 0;
-
 
 } catch (error) {
 
@@ -473,8 +448,7 @@ try {
 
     status.style.display = "block";
 
-    status.innerHTML =
-        "❌ Upload Failed: " + error.message;
+    status.innerHTML = "❌ Upload Failed: " + error.message;
 
 } finally {
 
