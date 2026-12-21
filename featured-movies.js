@@ -28,21 +28,24 @@ try {
 
     if (error) throw error;
 
-    // Exclude Coming Soon movies
+    // Only Add Movie films
     const movies = (allMovies || []).filter(movie =>
-        movie.coming_soon !== true &&
-        movie.is_upcoming_movie !== true
+        movie.category !== null &&
+        movie.category !== undefined &&
+        String(movie.category).trim() !== ""
     );
 
     movieList.innerHTML = "";
 
     if (movies.length === 0) {
+
         movieList.innerHTML =
             "<p class='empty-text'>No Movies Found</p>";
+
         return;
     }
 
-    movies.forEach((movie) => {
+    movies.forEach(movie => {
 
         const isFeatured = Boolean(movie.featured);
 
@@ -70,7 +73,7 @@ try {
 
 } catch (error) {
 
-    console.log(error);
+    console.error("Featured Movies Error:", error);
 
     movieList.innerHTML =
         "<p class='empty-text'>❌ Failed to Load Movies</p>";
@@ -83,7 +86,7 @@ try {
 // TOGGLE FEATURED STATUS
 // ===============================
 
-window.toggleFeatured = async function (id, currentStatus) {
+window.toggleFeatured = async function(id, currentStatus) {
 
 try {
 
@@ -100,7 +103,7 @@ try {
 
 } catch (error) {
 
-    console.log(error);
+    console.error("Toggle Featured Error:", error);
 
     alert("❌ " + error.message);
 
