@@ -3,58 +3,72 @@ import { supabase } from "./supabase.js";
 const movieList = document.getElementById("movieList");
 
 // ===============================
-// LOAD MOVIES
+// LOAD NORMAL MOVIES
 // ===============================
 
 async function loadMovies() {
 
-const { data, error } = await supabase
-    .from("movies")
-    .select("*")
-    .order("created_at", { ascending: false });
+try {
 
-if (error) {
-    console.log(error);
-    return;
-}
+    const { data: allMovies, error } = await supabase
+        .from("movies")
+        .select("*")
+        .order("created_at", { ascending: false });
 
-movieList.innerHTML = "";
+    if (error) throw error;
 
-if (!data || data.length === 0) {
-    movieList.innerHTML =
-        `<p class="empty-text">No Movies Found</p>`;
-    return;
-}
+    // Exclude Coming Soon / Upcoming Movies
+    const movies = (allMovies || []).filter(movie =>
+        movie.coming_soon !== true &&
+        movie.is_upcoming_movie !== true
+    );
 
-data.forEach(movie => {
+    movieList.innerHTML = "";
 
-    const isLatest = Boolean(movie.latest);
+    if (movies.length === 0) {
+        movieList.innerHTML =
+            `<p class="empty-text">No Movies Found</p>`;
+        return;
+    }
 
-    movieList.innerHTML += `
+    movies.forEach(movie => {
 
-        <div class="movie-card">
+        const isLatest = Boolean(movie.latest);
 
-            <div class="movie-info">
+        movieList.innerHTML += `
 
-                <img src="${movie.poster_url || 'logo-192.png'}">
+            <div class="movie-card">
 
-                <h3>${movie.title || "Movie"}</h3>
+                <div class="movie-info">
+
+                    <img src="${movie.poster_url || 'logo-192.png'}">
+
+                    <h3>${movie.title || "Movie"}</h3>
+
+                </div>
+
+                <button
+                    class="toggle-btn ${isLatest ? 'toggle-on' : 'toggle-off'}"
+                    onclick="toggleLatest('${movie.id}', ${isLatest})">
+
+                    ${isLatest ? 'Latest ON' : 'Make Latest'}
+
+                </button>
 
             </div>
 
-            <button
-                class="toggle-btn ${isLatest ? 'toggle-on' : 'toggle-off'}"
-                onclick="toggleLatest('${movie.id}', ${isLatest})">
+        `;
 
-                ${isLatest ? 'Latest ON' : 'Make Latest'}
+    });
 
-            </button>
+} catch (error) {
 
-        </div>
+    console.error("Latest Movies Error:", error);
 
-    `;
+    movieList.innerHTML =
+        `<p class="empty-text">❌ Failed to Load Movies</p>`;
 
-});
+}
 
 }
 
@@ -64,20 +78,26 @@ data.forEach(movie => {
 
 window.toggleLatest = async function(id, status) {
 
-const { error } = await supabase
-    .from("movies")
-    .update({
-        latest: !status
-    })
-    .eq("id", id);
+try {
 
-if (error) {
-    console.log(error);
+    const { error } = await supabase
+        .from("movies")
+        .update({
+            latest: !status
+        })
+        .eq("id", id);
+
+    if (error) throw error;
+
+    await loadMovies();
+
+} catch (error) {
+
+    console.error("Toggle Latest Error:", error);
+
     alert("❌ " + error.message);
-    return;
-}
 
-loadMovies();
+}
 
 };
 
