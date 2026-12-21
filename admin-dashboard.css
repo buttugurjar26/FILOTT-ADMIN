@@ -33,7 +33,7 @@ HEADER
 width: calc(100% + 40px);
 min-height: 90px;
 
-margin: -20px -20px 25px -20px;
+margin: -20px -20px 25px;
 padding: 15px;
 
 display: flex;
@@ -64,6 +64,8 @@ display: flex;
 align-items: center;
 justify-content: center;
 
+gap: 12px;
+
 text-align: center;
 
 color: #5B3500;
@@ -72,9 +74,10 @@ font-size: 32px;
 font-weight: 900;
 letter-spacing: 1.5px;
 
-margin: 0;
-padding: 0;
+}
 
+.admin-header h1 i {
+color: #5B3500;
 }
 
 /* ==============================
@@ -109,7 +112,6 @@ gap: 15px;
 
 .card {
 min-height: 125px;
-
 padding: 18px 12px;
 
 display: flex;
@@ -157,7 +159,6 @@ DASHBOARD BOXES
 
 .dashboard-box {
 width: 100%;
-
 padding: 20px;
 
 background: linear-gradient(
@@ -210,11 +211,12 @@ font-weight: 600;
 
 }
 
-/* Common list item */
+/* ==============================
+COMMON LIST ITEM
+============================== */
 
 .list-item {
 width: 100%;
-
 padding: 13px;
 
 background: #FFF8DC;
@@ -229,6 +231,60 @@ font-weight: 600;
 
 overflow-wrap: anywhere;
 
+}
+
+/* ==============================
+LAST MOVIES POSTER FIX
+============================== */
+
+#lastMovies > div,
+#lastMovies .list-item {
+width: 100%;
+
+display: flex;
+align-items: center;
+
+gap: 12px;
+
+padding: 10px;
+
+background: #FFF8DC;
+
+border: 1px solid #D4AF37;
+border-radius: 9px;
+
+overflow: hidden;
+
+}
+
+/* Poster Size */
+
+#lastMovies img {
+width: 55px !important;
+height: 75px !important;
+
+min-width: 55px !important;
+max-width: 55px !important;
+
+min-height: 75px !important;
+max-height: 75px !important;
+
+object-fit: cover !important;
+
+border-radius: 7px;
+
+flex-shrink: 0;
+
+display: block;
+
+}
+
+/* Movie Information */
+
+#lastMovies > div > div,
+#lastMovies .list-item > div {
+min-width: 0;
+overflow-wrap: anywhere;
 }
 
 /* ==============================
@@ -275,12 +331,13 @@ body {
     width: calc(100% + 24px);
     min-height: 78px;
 
-    margin: -12px -12px 20px -12px;
+    margin: -12px -12px 20px;
 }
 
 .admin-header h1 {
     font-size: 25px;
     letter-spacing: 1px;
+    gap: 8px;
 }
 
 .stats {
@@ -308,6 +365,11 @@ body {
 
 .dashboard-box h2 {
     font-size: 16px;
+}
+
+#lastMovies img {
+    width: 55px !important;
+    height: 75px !important;
 }
 
 }
