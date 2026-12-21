@@ -1,3 +1,7 @@
+/* ==============================
+NEWS MANAGER - MAIN DESIGN
+============================== */
+
 * {
   margin: 0;
   padding: 0;
@@ -5,8 +9,13 @@
   font-family: Arial, sans-serif;
   }
 
+/* ==============================
+BODY
+============================== */
+
 body {
 min-height: 100vh;
+padding-bottom: 40px;
 
 background: linear-gradient(
     180deg,
@@ -19,42 +28,18 @@ color: #4E342E;
 
 }
 
-/* HEADER */
+/* ==============================
+HEADER
+============================== */
 
 .header {
 width: 100%;
-padding: 20px 10px;
+min-height: 90px;
+padding: 15px;
 
 display: flex;
-justify-content: center;
 align-items: center;
-
-background: linear-gradient(
-    180deg,
-    #FFD54F 0%,
-    #FFC107 50%,
-    #E5A900 100%
-);
-
-border-bottom: 1.5px solid #8B6508;
-
-box-shadow: 0 2px 12px rgba(0,0,0,.15);
-
-}
-
-.header h1 {
-width: 100%;
-text-align: center;
-
-font-size: 24px;
-color: #5D4037;
-
-}
-
-/* MAIN BOXES */
-
-.upload-box,
-.list-box {
+justify-content: center;
 
 background: linear-gradient(
     180deg,
@@ -64,39 +49,92 @@ background: linear-gradient(
 );
 
 border: 1.5px solid #8B6508;
+border-top: none;
 
-width: 92%;
-margin: 20px auto;
+box-shadow: 0 5px 12px rgba(91, 53, 0, 0.30);
 
-padding: 20px;
-
-border-radius: 20px;
-
-box-shadow: 0 8px 25px rgba(0,0,0,.15);
+position: relative;
+z-index: 10;
 
 }
 
-.upload-box h2,
-.list-box h2 {
+.header h1 {
+width: 100%;
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+gap: 12px;
 
 text-align: center;
 
-margin-bottom: 20px;
+font-size: 32px;
+font-weight: 900;
+letter-spacing: 1.5px;
 
-color: #5D4037;
-
-font-size: 20px;
+color: #5B3500;
 
 }
 
-/* INPUT */
+.header h1 i {
+color: #5B3500;
+}
+
+/* ==============================
+MAIN BOXES
+============================== */
+
+.upload-box,
+.list-box {
+width: 92%;
+max-width: 1100px;
+
+margin: 25px auto;
+padding: 22px;
+
+background: linear-gradient(
+    180deg,
+    #FFD54F 0%,
+    #FFC107 50%,
+    #E5A900 100%
+);
+
+border: 1.5px solid #8B6508;
+border-radius: 18px;
+
+box-shadow: 0 5px 15px rgba(91, 53, 0, 0.20);
+
+}
+
+/* BOX HEADING */
+
+.upload-box h2,
+.list-box h2 {
+text-align: center;
+
+margin-bottom: 22px;
+
+color: #5B3500;
+
+font-size: 21px;
+font-weight: 900;
+
+padding-bottom: 12px;
+
+border-bottom: 2px solid rgba(91, 53, 0, 0.25);
+
+}
+
+/* ==============================
+INPUT GROUP
+============================== */
 
 .input-group {
 margin-bottom: 18px;
 }
 
 .input-group label {
-
 display: block;
 
 margin-bottom: 8px;
@@ -110,15 +148,13 @@ color: #4E342E;
 .input-group input,
 .input-group textarea,
 .input-group select {
-
 width: 100%;
 
-padding: 12px;
+padding: 13px;
 
 background: #FFF8DC;
 
 border: 2px solid #D4AF37;
-
 border-radius: 12px;
 
 outline: none;
@@ -132,25 +168,26 @@ color: #4E342E;
 .input-group input:focus,
 .input-group textarea:focus,
 .input-group select:focus {
-
 border-color: #8B6508;
+
+box-shadow: 0 0 5px rgba(139, 101, 8, 0.25);
 
 }
 
 textarea {
-resize: none;
+resize: vertical;
 }
 
-/* SAVE BUTTON */
+/* ==============================
+SAVE BUTTON
+============================== */
 
 .save-btn {
-
 width: 100%;
 
 padding: 14px;
 
-border: none;
-
+border: 1px solid #3E2500;
 border-radius: 12px;
 
 background: #5B3500;
@@ -158,12 +195,11 @@ background: #5B3500;
 color: #fff;
 
 font-size: 16px;
-
 font-weight: bold;
 
 cursor: pointer;
 
-transition: .3s;
+transition: 0.3s;
 
 }
 
@@ -171,8 +207,9 @@ transition: .3s;
 background: #3E2500;
 }
 
-#newsStatus {
+/* STATUS */
 
+#newsStatus {
 text-align: center;
 
 margin-top: 15px;
@@ -181,50 +218,54 @@ font-weight: bold;
 
 }
 
-/* NEWS LIST */
+/* ==============================
+NEWS LIST
+============================== */
 
 .news-list {
 width: 100%;
 }
 
-/* NEWS CARD */
+/* ==============================
+NEWS CARD
+============================== */
 
 .news-card {
-
 background: linear-gradient(
-    180deg,
-    #FFD54F 0%,
-    #FFC107 50%,
-    #E5A900 100%
+180deg,
+#FFD54F 0%,
+#FFC107 50%,
+#E5A900 100%
 );
 
 border: 1.5px solid #8B6508;
-
 border-radius: 15px;
 
-padding: 15px;
+padding: 16px;
 
 margin-bottom: 15px;
 
-box-shadow: 0 4px 12px rgba(0,0,0,.12);
+box-shadow: 0 4px 12px rgba(91, 53, 0, 0.18);
+
+overflow-wrap: anywhere;
 
 }
 
 .news-card h3 {
+color: #5B3500;
 
-color: #5D4037;
+font-size: 18px;
+font-weight: 900;
 
 margin-bottom: 10px;
 
 }
 
 .news-card p {
-
 margin-top: 10px;
-
 margin-bottom: 10px;
 
-line-height: 1.5;
+line-height: 1.6;
 
 color: #4E342E;
 
@@ -233,14 +274,15 @@ overflow-wrap: anywhere;
 }
 
 .news-card small {
-color: #5D4037;
+color: #5B3500;
 font-weight: bold;
 }
 
-/* ACTION BUTTONS */
+/* ==============================
+ACTION BUTTONS
+============================== */
 
 .card-actions {
-
 display: flex;
 
 gap: 10px;
@@ -251,12 +293,11 @@ margin-top: 15px;
 
 .edit-btn,
 .delete-btn {
-
 flex: 1;
 
 border: none;
 
-padding: 10px;
+padding: 11px;
 
 border-radius: 10px;
 
@@ -265,6 +306,7 @@ cursor: pointer;
 color: #fff;
 
 font-weight: bold;
+font-size: 14px;
 
 }
 
@@ -276,18 +318,77 @@ background: #2196F3;
 background: #F44336;
 }
 
-/* MOBILE */
+.edit-btn:hover {
+background: #1976D2;
+}
+
+.delete-btn:hover {
+background: #D32F2F;
+}
+
+/* ==============================
+TABLET
+============================== */
+
+@media (max-width: 768px) {
+
+.upload-box,
+.list-box {
+    width: 94%;
+}
+
+}
+
+/* ==============================
+MOBILE
+============================== */
 
 @media (max-width: 600px) {
 
+.header {
+    min-height: 78px;
+    padding: 12px;
+}
+
 .header h1 {
-    font-size: 21px;
+    font-size: 22px;
+    letter-spacing: 1px;
+    gap: 8px;
 }
 
 .upload-box,
 .list-box {
     width: 94%;
     padding: 16px;
+    margin: 18px auto;
+    border-radius: 15px;
+}
+
+.upload-box h2,
+.list-box h2 {
+    font-size: 18px;
+}
+
+.news-card {
+    padding: 13px;
+}
+
+.card-actions {
+    gap: 8px;
+}
+
+}
+
+@media (max-width: 350px) {
+
+.header h1 {
+    font-size: 19px;
+}
+
+.upload-box,
+.list-box {
+    width: 96%;
+    padding: 12px;
 }
 
 }
