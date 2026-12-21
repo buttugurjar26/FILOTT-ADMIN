@@ -1,38 +1,40 @@
-/* ==========================================
-FILMY OTT - LIVE DASHBOARD
-PREMIUM GOLDEN DASHBOARD THEME
-========================================== */
+/* ==============================
+LIVE DASHBOARD - MAIN DESIGN
+============================== */
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Arial, sans-serif;
   }
 
-/* BODY */
-
 body {
-background: linear-gradient(
-180deg,
-#FFF4C2 0%,
-#FFD54F 45%,
-#D4AF37 100%
-);
-
 min-height: 100vh;
 padding: 20px;
 padding-bottom: 90px;
+
+background: linear-gradient(
+    180deg,
+    #FFF4C2 0%,
+    #FFD54F 45%,
+    #D4AF37 100%
+);
+
 color: #3E2723;
+font-family: Arial, sans-serif;
 
 }
 
-/* HEADER */
+/* ==============================
+HEADER
+============================== */
 
-.header {
+.admin-header {
 width: calc(100% + 40px);
-min-height: 85px;
-margin: -20px -20px 20px;
+min-height: 90px;
+
+margin: -20px -20px 25px -20px;
+padding: 15px;
 
 display: flex;
 align-items: center;
@@ -46,206 +48,282 @@ background: linear-gradient(
 );
 
 border: 1.5px solid #8B6508;
-box-shadow: 0 3px 8px rgba(91, 53, 0, 0.20);
+border-top: none;
 
-position: sticky;
-top: 0;
-z-index: 999;
+box-shadow: 0 5px 12px rgba(91, 53, 0, 0.30);
+
+position: relative;
+z-index: 10;
 
 }
 
-.header h1 {
+.admin-header h1 {
 width: 100%;
+
 display: flex;
 align-items: center;
 justify-content: center;
-gap: 15px;
+
+text-align: center;
 
 color: #5B3500;
+
 font-size: 32px;
 font-weight: 900;
 letter-spacing: 1.5px;
-text-align: center;
+
 margin: 0;
+padding: 0;
 
 }
 
-/* DASHBOARD */
+/* ==============================
+DASHBOARD MAIN
+============================== */
 
 .dashboard {
 width: 100%;
+max-width: 1200px;
+
+margin: 0 auto;
+
+display: flex;
+flex-direction: column;
+gap: 22px;
+
 }
 
-/* STAT CARDS */
+/* ==============================
+STAT CARDS
+============================== */
 
 .stats {
+width: 100%;
+
 display: grid;
 grid-template-columns: repeat(2, 1fr);
+
 gap: 15px;
-margin-bottom: 25px;
+
 }
 
 .card {
+min-height: 125px;
+
+padding: 18px 12px;
+
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+
+text-align: center;
+
 background: linear-gradient(
-180deg,
-#FFD54F 0%,
-#FFC107 50%,
-#E5A900 100%
+    180deg,
+    #FFD54F 0%,
+    #FFC107 50%,
+    #E5A900 100%
 );
 
 border: 1.5px solid #8B6508;
-border-radius: 15px;
-padding: 15px;
-text-align: center;
+border-radius: 14px;
 
-box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+box-shadow: 0 4px 9px rgba(91, 53, 0, 0.20);
 
 }
 
 .card h3 {
-font-size: 15px;
 color: #5B3500;
-margin-bottom: 10px;
+
+font-size: 15px;
+font-weight: 800;
+
+margin-bottom: 12px;
+
 }
 
 .card p {
-font-size: 28px;
-font-weight: bold;
 color: #3E2723;
+
+font-size: 30px;
+font-weight: 900;
+
 }
 
-/* DASHBOARD BOX */
+/* ==============================
+DASHBOARD BOXES
+============================== */
 
 .dashboard-box {
+width: 100%;
+
+padding: 20px;
+
 background: linear-gradient(
-180deg,
-#FFD54F 0%,
-#FFC107 50%,
-#E5A900 100%
+    180deg,
+    #FFD54F 0%,
+    #FFC107 50%,
+    #E5A900 100%
 );
 
 border: 1.5px solid #8B6508;
-border-radius: 15px;
-padding: 15px;
-margin-bottom: 20px;
+border-radius: 14px;
 
-box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+box-shadow: 0 4px 10px rgba(91, 53, 0, 0.22);
+
+overflow: hidden;
 
 }
 
 .dashboard-box h2 {
 color: #5B3500;
-font-size: 20px;
-margin-bottom: 15px;
+
+font-size: 19px;
+font-weight: 900;
+
+text-align: center;
+
+margin-bottom: 18px;
+padding-bottom: 12px;
+
+border-bottom: 2px solid rgba(91, 53, 0, 0.30);
+
 }
 
-/* LIST ITEMS */
+/* ==============================
+LIST CONTAINERS
+============================== */
+
+#lastMovies,
+#lastUsers,
+#lastNotifications {
+width: 100%;
+
+display: flex;
+flex-direction: column;
+gap: 10px;
+
+color: #5B3500;
+font-size: 14px;
+font-weight: 600;
+
+}
+
+/* Common list item */
 
 .list-item {
-display: flex;
-align-items: center;
-gap: 10px;
-padding: 10px;
-margin-bottom: 10px;
+width: 100%;
 
-background: #FFF4C2;
+padding: 13px;
+
+background: #FFF8DC;
+
 border: 1px solid #D4AF37;
-border-radius: 10px;
+border-radius: 9px;
 
 color: #3E2723;
-font-weight: bold;
+
+font-size: 14px;
+font-weight: 600;
+
+overflow-wrap: anywhere;
 
 }
 
-.list-item img {
-width: 45px;
-height: 60px;
-object-fit: cover;
-border-radius: 8px;
+/* ==============================
+RESPONSIVE DESIGN
+============================== */
+
+@media (min-width: 768px) {
+
+.stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
 }
 
-/* MOVIE LIST */
-
-#movieList {
-display: grid;
-grid-template-columns: repeat(2, 1fr);
-gap: 15px;
+.dashboard {
+    gap: 25px;
 }
 
-/* MOVIE CARDS - GOLDEN */
-
-.admin-card {
-background: linear-gradient(
-180deg,
-#FFD54F 0%,
-#FFC107 50%,
-#E5A900 100%
-);
-
-border: 1.5px solid #8B6508;
-border-radius: 15px;
-padding: 10px;
-
-box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-
+.card {
+    min-height: 145px;
 }
 
-.admin-card img {
-width: 100%;
-height: 220px;
-object-fit: cover;
-border-radius: 10px;
+.card h3 {
+    font-size: 17px;
 }
 
-.admin-card h3 {
-margin-top: 10px;
-color: #5B3500;
+.card p {
+    font-size: 36px;
 }
 
-/* DELETE BUTTON */
-
-.admin-card button {
-width: 100%;
-margin-top: 10px;
-padding: 10px;
-
-border: 1px solid #5B3500;
-border-radius: 10px;
-
-background: #5B3500;
-color: white;
-font-size: 16px;
-font-weight: bold;
-
+.dashboard-box {
+    padding: 25px;
 }
 
-/* MOBILE */
+}
 
 @media (max-width: 500px) {
 
-.header {
-    min-height: 75px;
+body {
+    padding: 12px;
+    padding-bottom: 70px;
 }
 
-.header h1 {
+.admin-header {
+    width: calc(100% + 24px);
+    min-height: 78px;
+
+    margin: -12px -12px 20px -12px;
+}
+
+.admin-header h1 {
     font-size: 25px;
-    gap: 10px;
+    letter-spacing: 1px;
 }
 
 .stats {
     grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.card {
+    min-height: 110px;
+    padding: 12px 8px;
+}
+
+.card h3 {
+    font-size: 13px;
+    margin-bottom: 9px;
 }
 
 .card p {
-    font-size: 24px;
+    font-size: 26px;
 }
 
-#movieList {
-    grid-template-columns: repeat(2, 1fr);
+.dashboard-box {
+    padding: 15px;
 }
 
-.admin-card img {
-    height: 180px;
+.dashboard-box h2 {
+    font-size: 16px;
+}
+
+}
+
+@media (max-width: 350px) {
+
+.admin-header h1 {
+    font-size: 21px;
+}
+
+.card h3 {
+    font-size: 12px;
+}
+
+.card p {
+    font-size: 23px;
 }
 
 }
