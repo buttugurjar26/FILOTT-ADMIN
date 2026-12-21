@@ -24,4 +24,4 @@ setTimeout(function () {
 // Redirect to Admin Login Page
 window.location.href = "admin-login.html";
 
-}, 5000);
+}, 5000)
