@@ -1,5 +1,6 @@
 /* =====================================
-FILOTT ADMIN - PREMIUM CREAM & GOLD
+FILOTT ADMIN PREMIUM SPLASH SCREEN
+CREAM + GOLD + ORANGE THEME
 ===================================== */
 
 * {
@@ -12,12 +13,14 @@ FILOTT ADMIN - PREMIUM CREAM & GOLD
 body {
 min-height: 100vh;
 
-background: linear-gradient(
-    180deg,
-    #FFF4C2 0%,
-    #FFD54F 45%,
-    #D4AF37 100%
-);
+background:
+    radial-gradient(
+        ellipse at 50% 42%,
+        #fff8dc 0%,
+        #f8e6a5 35%,
+        #e9c65c 70%,
+        #c99a25 100%
+    );
 
 display: flex;
 justify-content: center;
@@ -47,15 +50,21 @@ overflow: hidden;
 /* ADMIN LOGO */
 
 .splash-logo {
+display: block;
+flex-shrink: 0;
+
 width: 140px;
 height: 140px;
 
 object-fit: contain;
 border-radius: 35px;
 
-border: 2px solid #8B6508;
-background: #FFF4C2;
+border: 2px solid #d6ad43;
+background: #fff4cf;
 padding: 5px;
+
+opacity: 1;
+visibility: visible;
 
 box-shadow:
     0 3px 8px rgba(90, 50, 0, 0.25),
@@ -84,10 +93,12 @@ letter-spacing: 3px;
 
 background: linear-gradient(
     180deg,
-    #FFF9D8 0%,
-    #FFD54F 35%,
-    #D4AF37 65%,
-    #8B6508 100%
+    #fff9d8,
+    #f6d66d,
+    #d69b24,
+    #9c6510,
+    #f4d36c,
+    #b77b16
 );
 
 -webkit-background-clip: text;
@@ -95,7 +106,7 @@ background-clip: text;
 -webkit-text-fill-color: transparent;
 
 filter:
-    drop-shadow(1px 2px 0 #8B6508)
+    drop-shadow(1px 2px 0 #81500b)
     drop-shadow(2px 3px 2px rgba(70, 40, 0, .3));
 
 }
@@ -120,10 +131,10 @@ border-radius: 5px;
 
 background: linear-gradient(
     180deg,
-    #FFF9D8,
-    #FFD54F,
-    #D4AF37,
-    #8B6508
+    #fffbd0,
+    #ffe36b,
+    #d49b22,
+    #9a620b
 );
 
 box-shadow: 0 1px 2px rgba(70, 40, 0, 0.3);
@@ -150,7 +161,7 @@ align-items: flex-end;
 align-items: flex-start;
 }
 
-/* OTT TITLE */
+/* OTT TITLE - ORANGE RED */
 
 .ott-title {
 margin-top: -9px;
@@ -161,10 +172,11 @@ letter-spacing: 7px;
 
 background: linear-gradient(
     180deg,
-    #FFF9D8,
-    #FFD54F,
-    #D4AF37,
-    #8B6508
+    #ffdb91,
+    #f47a25,
+    #d8460c,
+    #8d2608,
+    #f58b37
 );
 
 -webkit-background-clip: text;
@@ -172,12 +184,12 @@ background-clip: text;
 -webkit-text-fill-color: transparent;
 
 filter:
-    drop-shadow(1px 2px 0 #8B6508)
+    drop-shadow(1px 2px 0 #8c3209)
     drop-shadow(2px 3px 2px rgba(70, 25, 0, .3));
 
 }
 
-/* TAGLINE STRIP */
+/* CHOCOLATE TAGLINE STRIP */
 
 .tagline-strip {
 width: 250px;
@@ -194,21 +206,22 @@ gap: 8px;
 
 background: linear-gradient(
     180deg,
-    #8B6508 0%,
-    #5B3500 50%,
-    #3E2723 100%
+    #75452c 0%,
+    #482314 45%,
+    #2d130b 55%,
+    #65391f 100%
 );
 
-border: 2px solid #D4AF37;
+border: 2px solid #e4bd5e;
 border-radius: 25px;
 
 box-shadow:
-    0 2px 0 #8B6508,
+    0 2px 0 #9b6415,
     0 5px 9px rgba(65, 30, 0, 0.35),
     inset 0 2px 3px rgba(255, 245, 190, 0.3),
     inset 0 -3px 4px rgba(0, 0, 0, 0.3);
 
-color: #FFF4C2;
+color: #fff4d0;
 
 font-size: 14.5px;
 font-weight: bold;
@@ -221,7 +234,7 @@ text-shadow: 0 1px 2px #1c0b03;
 /* STARS */
 
 .star {
-color: #FFD54F;
+color: #f5cf58;
 font-size: 18px;
 
 text-shadow: 0 1px 3px #593400;
@@ -238,7 +251,7 @@ align-items: center;
 gap: 9px;
 margin-top: 8px;
 
-color: #5B3500;
+color: #713c18;
 font-size: 16px;
 font-weight: 900;
 letter-spacing: 1px;
@@ -254,8 +267,8 @@ height: 2px;
 background: linear-gradient(
     90deg,
     transparent,
-    #FFD54F,
-    #8B6508
+    #f9e29a,
+    #b77b16
 );
 
 }
@@ -283,7 +296,7 @@ font-weight: 1000;
 
 }
 
-/* CREATOR BIG LETTERS */
+/* CREATOR BIG LETTERS - GOLDEN */
 
 .creator-big {
 font-size: 37px;
@@ -291,10 +304,12 @@ font-weight: 1000;
 
 background: linear-gradient(
     180deg,
-    #FFF9D8,
-    #FFD54F,
-    #D4AF37,
-    #8B6508
+    #fff2b0,
+    #edc45a,
+    #bd791c,
+    #86420e,
+    #e8b94d,
+    #9c5b12
 );
 
 -webkit-background-clip: text;
@@ -307,7 +322,7 @@ filter:
 
 }
 
-/* CREATOR SMALL LETTERS */
+/* CREATOR SMALL LETTERS - GOLDEN */
 
 .creator-small {
 font-size: 30px;
@@ -315,10 +330,12 @@ font-weight: 1000;
 
 background: linear-gradient(
     180deg,
-    #FFF9D8,
-    #FFD54F,
-    #D4AF37,
-    #8B6508
+    #fff3bd,
+    #f0ca6b,
+    #c58a2d,
+    #8d5119,
+    #e8bd61,
+    #a76a20
 );
 
 -webkit-background-clip: text;
