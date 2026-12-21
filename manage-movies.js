@@ -34,7 +34,12 @@ try {
 
     if (error) throw error;
 
-    allMovies = data || [];
+    // Only Add Movie films
+    allMovies = (data || []).filter(movie =>
+        movie.category !== null &&
+        movie.category !== undefined &&
+        String(movie.category).trim() !== ""
+    );
 
     displayMovies(allMovies);
 
@@ -66,7 +71,6 @@ if (!movies || movies.length === 0) {
     if (noResult) noResult.style.display = "block";
 
     return;
-
 }
 
 if (noResult) noResult.style.display = "none";
@@ -140,7 +144,6 @@ if (error) {
 
 }
 
-// No record found means Movie is deleted
 return data === null;
 
 }
@@ -165,7 +168,6 @@ buttons.forEach(button => {
 
 try {
 
-    // Check Admin Session
     const { data: sessionData, error: sessionError } =
         await supabase.auth.getSession();
 
@@ -179,7 +181,6 @@ try {
 
     }
 
-    // Call Secure Edge Function
     const { data, error } = await supabase.functions.invoke(
         "admin-delete-movie",
         {
@@ -194,7 +195,6 @@ try {
 
     let deletionSuccessful = false;
 
-    // Check Edge Function Response
     if (!error && data && data.success === true) {
 
         deletionSuccessful = true;
@@ -205,12 +205,10 @@ try {
             "Edge Function did not confirm deletion. Checking database..."
         );
 
-        // Verify actual database record
         deletionSuccessful = await verifyMovieDeletion(movieId);
 
     }
 
-    // If Movie still exists
     if (!deletionSuccessful) {
 
         const message =
@@ -222,7 +220,6 @@ try {
 
     }
 
-    // Remove Movie from local list
     allMovies = allMovies.filter(
         movie => String(movie.id) !== String(movieId)
     );
