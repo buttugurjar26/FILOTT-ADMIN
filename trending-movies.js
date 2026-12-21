@@ -1,9 +1,5 @@
 import { supabase } from "./supabase.js";
 
-// ===============================
-// MOVIE LIST
-// ===============================
-
 const movieList = document.getElementById("movieList");
 
 // ===============================
@@ -21,17 +17,20 @@ try {
 
     if (error) throw error;
 
-    // Remove all Upcoming / Coming Soon movies
-    const movies = (allMovies || []).filter(movie => {
-        return movie.coming_soon !== true &&
-               movie.is_upcoming_movie !== true;
-    });
+    // Only Add Movie films
+    const movies = (allMovies || []).filter(movie =>
+        movie.category !== null &&
+        movie.category !== undefined &&
+        String(movie.category).trim() !== ""
+    );
 
     movieList.innerHTML = "";
 
     if (movies.length === 0) {
+
         movieList.innerHTML =
             "<p class='empty-text'>No Movies Found</p>";
+
         return;
     }
 
@@ -39,29 +38,25 @@ try {
 
         const isTrending = Boolean(movie.trending);
 
-        const card = document.createElement("div");
-        card.className = "movie-card";
+        movieList.innerHTML += `
 
-        card.innerHTML = `
+            <div class="movie-card">
 
-            <img
-                src="${movie.poster_url || 'logo-192.png'}"
-                alt="${movie.title || 'Movie'}"
-            >
+                <img src="${movie.poster_url || 'logo-192.png'}">
 
-            <h3>${movie.title || "Movie"}</h3>
+                <h3>${movie.title || "Movie"}</h3>
 
-            <button
-                class="trending-btn ${isTrending ? 'active' : ''}"
-                onclick="toggleTrending('${movie.id}', ${isTrending})">
+                <button
+                    class="trending-btn ${isTrending ? 'active' : ''}"
+                    onclick="toggleTrending('${movie.id}', ${isTrending})">
 
-                ${isTrending ? "Trending ON" : "Make Trending"}
+                    ${isTrending ? "Trending ON" : "Make Trending"}
 
-            </button>
+                </button>
+
+            </div>
 
         `;
-
-        movieList.appendChild(card);
 
     });
 
