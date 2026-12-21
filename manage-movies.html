@@ -3,65 +3,53 @@
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Manage Movies | FILMY OTT</title>
+    <title>Manage Movies | FILMY OTT</title>
 
-<link rel="stylesheet" href="manage-movies.css">
+    <link rel="stylesheet" href="manage-movies.css">
 
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        rel="stylesheet"
+    >
 
 </head>
 
 <body>
 
-<!-- HEADER -->
+    <!-- HEADER -->
 
-<header class="header">
+    <header class="header">
 
-<div class="brand">
+        <h1>
+            <i class="fa-solid fa-film"></i>
+            MANAGE MOVIE
+        </h1>
 
-<img src="logo-192.png" alt="FILMY OTT Logo">
+    </header>
 
-<div>
+    <!-- MOVIES -->
 
-<h2>FILMY OTT</h2>
+    <section class="movies">
 
-<p>Admin Panel</p>
+        <h2>📤 Uploaded Movies</h2>
 
-</div>
+        <div class="movies-grid" id="movieContainer">
 
-</div>
+        </div>
 
-<div class="profile" onclick="window.location.href='admin.html'">
+    </section>
 
-<i class="fa-solid fa-arrow-left"></i>
+    <p id="noResult">
 
-</div>
+        No Movies Found
 
-</header>
+    </p>
 
-<!-- TITLE -->
-
-<section class="movies">
-
-<h2>📤 Uploaded Movies</h2>
-
-<div class="movies-grid" id="movieContainer">
-
-</div>
-
-</section>
-
-<p id="noResult">
-
-No Movies Found
-
-</p>
-
-<script type="module" src="manage-movies.js"></script>
+    <script type="module" src="manage-movies.js"></script>
 
 </body>
 
