@@ -8,24 +8,27 @@
 
     <title>LIVE DASHBOARD - FILMY OTT</title>
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
     <link rel="stylesheet" href="admin-dashboard.css">
 
 </head>
 
 <body>
 
-    <!-- LIVE DASHBOARD HEADER -->
+    <!-- HEADER -->
 
     <header class="admin-header">
 
-        <i class="fa-solid fa-chart-line"></i>
-        
-        <h1>LIVE DASHBOARD</h1>
+        <h1>
+            <i class="fa-solid fa-chart-line"></i>
+            LIVE DASHBOARD
+        </h1>
 
     </header>
 
 
-    <!-- DASHBOARD CONTENT -->
+    <!-- DASHBOARD -->
 
     <main class="dashboard">
 
@@ -35,47 +38,28 @@
         <section class="stats">
 
             <div class="card">
-
                 <h3>Total Movies</h3>
-
                 <p id="totalMovies">0</p>
-
             </div>
 
-
             <div class="card">
-
                 <h3>Total Users</h3>
-
                 <p id="totalUsers">0</p>
-
             </div>
 
-
             <div class="card">
-
                 <h3>Total Views</h3>
-
                 <p id="totalViews">0</p>
-
             </div>
 
-
             <div class="card">
-
                 <h3>Movies Added Today</h3>
-
                 <p id="todayMovies">0</p>
-
             </div>
 
-
             <div class="card">
-
                 <h3>Movies Added This Month</h3>
-
                 <p id="monthMovies">0</p>
-
             </div>
 
         </section>
@@ -88,9 +72,7 @@
             <h2>🎬 Last 5 Movies Added</h2>
 
             <div id="lastMovies">
-
                 Loading Movies...
-
             </div>
 
         </section>
@@ -103,9 +85,7 @@
             <h2>👤 Last 5 New Users</h2>
 
             <div id="lastUsers">
-
                 Loading Users...
-
             </div>
 
         </section>
@@ -118,9 +98,7 @@
             <h2>🔔 Last 5 Notifications</h2>
 
             <div id="lastNotifications">
-
                 Loading Notifications...
-
             </div>
 
         </section>
@@ -129,7 +107,7 @@
     </main>
 
 
-    <!-- DASHBOARD JAVASCRIPT -->
+    <!-- JAVASCRIPT -->
 
     <script type="module" src="admin-dashboard.js"></script>
 
