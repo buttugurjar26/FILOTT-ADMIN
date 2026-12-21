@@ -21,43 +21,47 @@ try {
 
     if (error) throw error;
 
-    // Exclude Coming Soon movies
-    const movies = (allMovies || []).filter(movie =>
-        movie.coming_soon !== true &&
-        movie.is_upcoming_movie !== true
-    );
+    // Remove all Upcoming / Coming Soon movies
+    const movies = (allMovies || []).filter(movie => {
+        return movie.coming_soon !== true &&
+               movie.is_upcoming_movie !== true;
+    });
 
     movieList.innerHTML = "";
 
     if (movies.length === 0) {
-
         movieList.innerHTML =
             "<p class='empty-text'>No Movies Found</p>";
-
         return;
     }
 
     movies.forEach(movie => {
 
-        movieList.innerHTML += `
+        const isTrending = Boolean(movie.trending);
 
-            <div class="movie-card">
+        const card = document.createElement("div");
+        card.className = "movie-card";
 
-                <img src="${movie.poster_url || 'logo-192.png'}">
+        card.innerHTML = `
 
-                <h3>${movie.title || "Movie"}</h3>
+            <img
+                src="${movie.poster_url || 'logo-192.png'}"
+                alt="${movie.title || 'Movie'}"
+            >
 
-                <button
-                    class="trending-btn ${movie.trending ? 'active' : ''}"
-                    onclick="toggleTrending('${movie.id}', ${Boolean(movie.trending)})">
+            <h3>${movie.title || "Movie"}</h3>
 
-                    ${movie.trending ? "Trending ON" : "Make Trending"}
+            <button
+                class="trending-btn ${isTrending ? 'active' : ''}"
+                onclick="toggleTrending('${movie.id}', ${isTrending})">
 
-                </button>
+                ${isTrending ? "Trending ON" : "Make Trending"}
 
-            </div>
+            </button>
 
         `;
+
+        movieList.appendChild(card);
 
     });
 
