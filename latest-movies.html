@@ -1,48 +1,38 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Latest Movies | FILMY OTT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Movies | FILMY OTT</title>
 
-<link rel="stylesheet" href="latest-movies.css">
+    <link rel="stylesheet" href="latest-movies.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
 
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <!-- HEADER -->
+    <header class="header">
+        <h1>
+            <i class="fa-solid fa-clock"></i>
+            LATEST MOVIES
+        </h1>
+    </header>
 
-</head><body><!-- HEADER -->
-<header class="header">
+    <!-- LATEST MOVIES SECTION -->
+    <section class="banner-manager">
 
-    <div class="brand">
+        <h2 class="section-title">
+            🆕 Select Latest Movies
+        </h2>
 
-        <img src="logo-192.png" alt="FILMY OTT">
-
-        <div>
-            <h2>FILMY OTT</h2>
-            <p>Latest Movies</p>
+        <div id="movieList" class="movie-grid">
+            <p class="loading-text">Loading Movies...</p>
         </div>
 
-    </div>
+    </section>
 
-    <button class="logout-btn" onclick="history.back()">
-        <i class="fa-solid fa-arrow-left"></i>
-        Back
-    </button>
+    <!-- LATEST MOVIES JS -->
+    <script type="module" src="latest-movies.js"></script>
 
-</header>
-
-<!-- LATEST MOVIES SECTION -->
-<section class="banner-manager">
-
-    <h2 class="section-title">
-        🆕 Select Latest Movies
-    </h2>
-
-    <div id="movieList" class="movie-grid">
-
-        <p class="loading-text">Loading Movies...</p>
-
-    </div>
-
-</section>
-
-<!-- LATEST MOVIES JS -->
-<script type="module" src="latest-movies.js"></script>
-
-</body></html>
+</body>
+</html>
