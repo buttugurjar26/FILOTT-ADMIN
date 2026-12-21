@@ -1,451 +1,372 @@
 /* =========================================
-   MOVIE REQUESTS ADMIN
-   FILMY OTT — GOLDEN CARD DESIGN
+MOVIE REQUESTS ADMIN
+FILMY OTT — GOLDEN DESIGN
+========================================= */
+
+* {
+  box-sizing: border-box;
+  }
+
+body {
+margin: 0;
+background: linear-gradient(
+180deg,
+#FFF4C2 0%,
+#FFD54F 45%,
+#D4AF37 100%
+);
+min-height: 100vh;
+}
+
+/* =========================================
+HEADER
+========================================= */
+
+.header {
+width: 100%;
+min-height: 90px;
+padding: 12px 25px;
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+background: linear-gradient(
+    180deg,
+    #FFD54F 0%,
+    #FFC107 50%,
+    #E5A900 100%
+);
+
+border: 1.5px solid #8B6508;
+box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+
+}
+
+.header .brand {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 15px;
+}
+
+.header .brand img {
+width: 55px;
+height: 55px;
+object-fit: contain;
+}
+
+.header .brand h1 {
+margin: 0;
+color: #5B3500;
+font-size: 32px;
+font-weight: 900;
+text-align: center;
+}
+
+.header .brand h1 i {
+margin-right: 8px;
+}
+
+/* =========================================
+PAGE
 ========================================= */
 
 .movie-requests-page {
-
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-
-    padding: 30px 20px 50px;
-
-    box-sizing: border-box;
+width: 100%;
+max-width: 1100px;
+margin: 0 auto;
+padding: 30px 20px 50px;
 }
 
-
 /* =========================================
-   TITLE
+TITLE
 ========================================= */
 
 .page-title {
-
-    margin-bottom: 25px;
-
+margin-bottom: 25px;
 }
 
 .page-title h1 {
-
-    margin: 0 0 8px;
-
-    font-size: 28px;
-
+margin: 0 0 8px;
+font-size: 28px;
+color: #5B3500;
 }
 
 .page-title h1 i {
-
-    margin-right: 8px;
-
+margin-right: 8px;
 }
 
 .page-title p {
-
-    margin: 0;
-
-    opacity: 0.7;
-
+margin: 0;
+color: #5B3500;
+opacity: 0.8;
 }
 
-
 /* =========================================
-   REQUEST CONTAINER
+REQUEST CONTAINER
 ========================================= */
 
 .requests-container {
-
-    width: 100%;
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 20px;
-
+width: 100%;
+display: flex;
+flex-direction: column;
+gap: 20px;
 }
 
-
 /* =========================================
-   EACH MOVIE REQUEST CARD
+REQUEST CARD
 ========================================= */
 
 .request-card {
+width: 100%;
+background: linear-gradient(
+180deg,
+#FFD54F 0%,
+#FFC107 50%,
+#E5A900 100%
+);
 
-    width: 100%;
-
-    box-sizing: border-box;
-
-    background: #ffffff;
-
-    border-radius: 18px;
-
-    padding: 22px;
-
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
-
-    border: 1px solid rgba(212, 175, 55, 0.25);
-
-    overflow: hidden;
+border-radius: 18px;
+padding: 22px;
+box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+border: 1.5px solid #8B6508;
+overflow: hidden;
 
 }
 
-
 /* =========================================
-   CARD TOP
+CARD TOP
 ========================================= */
 
 .request-card-header {
-
-    display: flex;
-
-    align-items: flex-start;
-
-    justify-content: space-between;
-
-    gap: 15px;
-
-    margin-bottom: 14px;
-
+display: flex;
+align-items: flex-start;
+justify-content: space-between;
+gap: 15px;
+margin-bottom: 14px;
 }
-
-
-/* MOVIE NAME */
 
 .request-card h3 {
-
-    margin: 0;
-
-    font-size: 21px;
-
-    line-height: 1.35;
-
-    color: #3b2508;
-
-    word-break: break-word;
-
+margin: 0;
+font-size: 21px;
+line-height: 1.35;
+color: #3b2508;
+word-break: break-word;
 }
-
-
-/* PENDING STATUS */
 
 .request-status {
-
-    flex-shrink: 0;
-
-    padding: 6px 11px;
-
-    border-radius: 20px;
-
-    background: #fff4c2;
-
-    color: #8a6500;
-
-    font-size: 13px;
-
-    font-weight: 700;
-
-    white-space: nowrap;
-
+flex-shrink: 0;
+padding: 6px 11px;
+border-radius: 20px;
+background: #fff4c2;
+color: #8a6500;
+font-size: 13px;
+font-weight: 700;
+white-space: nowrap;
 }
 
-
 /* =========================================
-   REQUEST DETAILS
+REQUEST DETAILS
 ========================================= */
 
 .request-details {
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 9px;
-
-    margin-bottom: 20px;
-
+display: flex;
+flex-direction: column;
+gap: 9px;
+margin-bottom: 20px;
 }
-
 
 .request-details p {
-
-    margin: 0;
-
-    color: #4b4b4b;
-
-    font-size: 15px;
-
-    line-height: 1.5;
-
-    word-break: break-word;
-
-    overflow-wrap: anywhere;
-
+margin: 0;
+color: #4b3200;
+font-size: 15px;
+line-height: 1.5;
+word-break: break-word;
+overflow-wrap: anywhere;
 }
-
 
 .request-details i {
-
-    width: 20px;
-
-    margin-right: 5px;
-
-    color: #c79a18;
-
+width: 20px;
+margin-right: 5px;
+color: #8B6508;
 }
 
-
 /* =========================================
-   ACTION BUTTONS
+ACTION BUTTONS
 ========================================= */
 
 .request-actions {
-
-    display: flex;
-
-    justify-content: flex-end;
-
-    align-items: center;
-
-    gap: 10px;
-
-    padding-top: 16px;
-
-    border-top: 1px solid #eeeeee;
-
-    flex-wrap: wrap;
-
+display: flex;
+justify-content: flex-end;
+align-items: center;
+gap: 10px;
+padding-top: 16px;
+border-top: 1px solid rgba(91,53,0,0.25);
+flex-wrap: wrap;
 }
-
 
 .request-actions button {
+min-height: 40px;
+padding: 9px 15px;
+border: none;
+border-radius: 10px;
+font-size: 14px;
+font-weight: 700;
+cursor: pointer;
 
-    min-height: 40px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 6px;
 
-    padding: 9px 15px;
-
-    border: none;
-
-    border-radius: 10px;
-
-    font-size: 14px;
-
-    font-weight: 700;
-
-    cursor: pointer;
-
-    display: inline-flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    gap: 6px;
-
-    box-sizing: border-box;
-
-    transition: transform 0.15s ease,
-                box-shadow 0.15s ease;
+transition: transform 0.15s ease,
+            box-shadow 0.15s ease;
 
 }
-
 
 .request-actions button:hover {
-
-    transform: translateY(-1px);
-
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-
+transform: translateY(-1px);
+box-shadow: 0 4px 10px rgba(0,0,0,0.12);
 }
-
-
-/* APPROVE */
 
 .request-actions .approve-btn {
-
-    background: #e8f7ed;
-
-    color: #187a38;
-
+background: #e8f7ed;
+color: #187a38;
 }
-
-
-/* REJECT */
 
 .request-actions .reject-btn {
-
-    background: #fff0f0;
-
-    color: #c62828;
-
+background: #fff0f0;
+color: #c62828;
 }
-
-
-/* DELETE */
 
 .request-actions .delete-btn {
-
-    background: #eeeeee;
-
-    color: #555555;
-
+background: #eeeeee;
+color: #555555;
 }
 
-
 /* =========================================
-   LOADING
+LOADING
 ========================================= */
 
 .loading {
-
-    padding: 40px 20px;
-
-    text-align: center;
-
-    opacity: 0.7;
-
-    font-size: 17px;
-
+padding: 40px 20px;
+text-align: center;
+color: #5B3500;
+font-size: 17px;
 }
 
 .loading i {
-
-    margin-right: 8px;
-
+margin-right: 8px;
 }
 
-
 /* =========================================
-   MOBILE
+MOBILE
 ========================================= */
 
 @media (max-width: 600px) {
 
-    .movie-requests-page {
+.header {
+    min-height: 80px;
+    padding: 10px 12px;
+}
 
-        padding: 20px 12px 40px;
+.header .brand {
+    gap: 10px;
+}
 
-    }
+.header .brand img {
+    width: 45px;
+    height: 45px;
+}
 
+.header .brand h1 {
+    font-size: 23px;
+}
 
-    .page-title {
+.movie-requests-page {
+    padding: 20px 12px 40px;
+}
 
-        margin-bottom: 20px;
+.page-title {
+    margin-bottom: 20px;
+}
 
-    }
+.page-title h1 {
+    font-size: 23px;
+}
 
+.page-title p {
+    font-size: 14px;
+    line-height: 1.5;
+}
 
-    .page-title h1 {
+.requests-container {
+    gap: 18px;
+}
 
-        font-size: 23px;
+.request-card {
+    padding: 17px;
+    border-radius: 16px;
+}
 
-    }
+.request-card-header {
+    gap: 10px;
+}
 
+.request-card h3 {
+    font-size: 18px;
+}
 
-    .page-title p {
+.request-status {
+    font-size: 12px;
+    padding: 5px 9px;
+}
 
-        font-size: 14px;
+.request-details p {
+    font-size: 14px;
+}
 
-        line-height: 1.5;
+.request-actions {
+    justify-content: stretch;
+    gap: 8px;
+}
 
-    }
-
-
-    .requests-container {
-
-        gap: 18px;
-
-    }
-
-
-    .request-card {
-
-        padding: 17px;
-
-        border-radius: 16px;
-
-    }
-
-
-    .request-card-header {
-
-        gap: 10px;
-
-    }
-
-
-    .request-card h3 {
-
-        font-size: 18px;
-
-    }
-
-
-    .request-status {
-
-        font-size: 12px;
-
-        padding: 5px 9px;
-
-    }
-
-
-    .request-details p {
-
-        font-size: 14px;
-
-    }
-
-
-    .request-actions {
-
-        justify-content: stretch;
-
-        gap: 8px;
-
-    }
-
-
-    .request-actions button {
-
-        flex: 1 1 auto;
-
-        min-width: 0;
-
-        padding: 9px 8px;
-
-        font-size: 13px;
-
-    }
+.request-actions button {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 9px 8px;
+    font-size: 13px;
+}
 
 }
 
-
 /* =========================================
-   VERY SMALL MOBILE
+VERY SMALL MOBILE
 ========================================= */
 
 @media (max-width: 380px) {
 
-    .request-card-header {
+.header .brand h1 {
+    font-size: 20px;
+}
 
-        flex-direction: column;
+.header .brand img {
+    width: 40px;
+    height: 40px;
+}
 
-        align-items: flex-start;
+.request-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+}
 
-    }
+.request-actions {
+    flex-direction: column;
+}
 
-
-    .request-actions {
-
-        flex-direction: column;
-
-    }
-
-
-    .request-actions button {
-
-        width: 100%;
-
-    }
+.request-actions button {
+    width: 100%;
+}
 
 }
