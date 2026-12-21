@@ -21,18 +21,22 @@ async function loadMovies() {
 
 try {
 
-    const { data: movies, error } = await supabase
+    const { data: allMovies, error } = await supabase
         .from("movies")
         .select("*")
-        .or("coming_soon.is.null,coming_soon.eq.false")
-        .or("is_upcoming_movie.is.null,is_upcoming_movie.eq.false")
         .order("created_at", { ascending: false });
 
     if (error) throw error;
 
+    // Exclude Coming Soon movies
+    const movies = (allMovies || []).filter(movie =>
+        movie.coming_soon !== true &&
+        movie.is_upcoming_movie !== true
+    );
+
     movieList.innerHTML = "";
 
-    if (!movies || movies.length === 0) {
+    if (movies.length === 0) {
         movieList.innerHTML =
             "<p class='empty-text'>No Movies Found</p>";
         return;
