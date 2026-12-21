@@ -26,30 +26,39 @@ color: #3E2723;
 
 }
 
-/* HEADER */
+/* HEADER - ADMIN PANEL GOLDEN STYLE */
 
 .admin-header {
-height: 70px;
+min-height: 85px;
 display: flex;
 align-items: center;
 justify-content: center;
-gap: 12px;
+gap: 15px;
 
-background: rgba(255, 255, 255, 0.35);
-backdrop-filter: blur(10px);
-border-bottom: 1px solid #D4AF37;
+background: linear-gradient(
+    180deg,
+    #FFD54F 0%,
+    #FFC107 50%,
+    #E5A900 100%
+);
+
+border: 1.5px solid #8B6508;
+box-shadow: 0 3px 8px rgba(91, 53, 0, 0.20);
 
 }
 
 .admin-header i {
-font-size: 28px;
-color: #6b4300;
+font-size: 35px;
+color: #5B3500;
 }
 
+.admin-header h1,
 .admin-header h2 {
-color: #5b3500;
-font-size: 22px;
-font-weight: 800;
+color: #5B3500;
+font-size: 32px;
+font-weight: 900;
+letter-spacing: 1.5px;
+margin: 0;
 }
 
 /* MAIN CONTAINER - DASHBOARD GOLD */
@@ -379,15 +388,16 @@ to {
 @media (max-width: 480px) {
 
 .admin-header {
-    height: 65px;
+    min-height: 75px;
 }
 
 .admin-header i {
-    font-size: 24px;
+    font-size: 29px;
 }
 
+.admin-header h1,
 .admin-header h2 {
-    font-size: 20px;
+    font-size: 27px;
 }
 
 .add-container {
@@ -466,8 +476,9 @@ button {
     padding: 14px;
 }
 
+.admin-header h1,
 .admin-header h2 {
-    font-size: 18px;
+    font-size: 23px;
 }
 
 .cast-box-header {
