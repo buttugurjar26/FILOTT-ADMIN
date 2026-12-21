@@ -3,171 +3,133 @@
 
 <head>
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Admin Dashboard - Filmy OTT</title>
+    <title>LIVE DASHBOARD - FILMY OTT</title>
 
-<link rel="stylesheet" href="admin-dashboard.css">
+    <link rel="stylesheet" href="admin-dashboard.css">
 
 </head>
 
-
 <body>
 
+    <!-- LIVE DASHBOARD HEADER -->
 
-<header class="admin-header">
+    <header class="admin-header">
 
-<h1> LIVE DASHBOARD </h1>
+        <h1>LIVE DASHBOARD</h1>
 
-</header>
+    </header>
 
 
+    <!-- DASHBOARD CONTENT -->
 
-<main class="dashboard">
+    <main class="dashboard">
 
 
-<!-- STAT CARDS -->
+        <!-- STAT CARDS -->
 
-<section class="stats">
+        <section class="stats">
 
+            <div class="card">
 
-<div class="card">
+                <h3>Total Movies</h3>
 
-<h3>Total Movies</h3>
+                <p id="totalMovies">0</p>
 
-<p id="totalMovies">
-0
-</p>
+            </div>
 
-</div>
 
+            <div class="card">
 
+                <h3>Total Users</h3>
 
-<div class="card">
+                <p id="totalUsers">0</p>
 
-<h3>Total Users</h3>
+            </div>
 
-<p id="totalUsers">
-0
-</p>
 
-</div>
+            <div class="card">
 
+                <h3>Total Views</h3>
 
+                <p id="totalViews">0</p>
 
-<div class="card">
+            </div>
 
-<h3>Total Views</h3>
 
-<p id="totalViews">
-0
-</p>
+            <div class="card">
 
-</div>
+                <h3>Movies Added Today</h3>
 
+                <p id="todayMovies">0</p>
 
+            </div>
 
-<div class="card">
 
-<h3>Movies Added Today</h3>
+            <div class="card">
 
-<p id="todayMovies">
-0
-</p>
+                <h3>Movies Added This Month</h3>
 
-</div>
+                <p id="monthMovies">0</p>
 
+            </div>
 
+        </section>
 
-<div class="card">
 
-<h3>Movies Added This Month</h3>
+        <!-- LAST 5 MOVIES -->
 
-<p id="monthMovies">
-0
-</p>
+        <section class="dashboard-box">
 
-</div>
+            <h2>🎬 Last 5 Movies Added</h2>
 
+            <div id="lastMovies">
 
-</section>
+                Loading Movies...
 
+            </div>
 
+        </section>
 
 
-<!-- LAST MOVIES -->
+        <!-- LAST 5 USERS -->
 
+        <section class="dashboard-box">
 
-<section class="dashboard-box">
+            <h2>👤 Last 5 New Users</h2>
 
+            <div id="lastUsers">
 
-<h2>🎬 Last 5 Movies Added</h2>
+                Loading Users...
 
+            </div>
 
-<div id="lastMovies">
+        </section>
 
-Loading Movies...
 
-</div>
+        <!-- LAST 5 NOTIFICATIONS -->
 
+        <section class="dashboard-box">
 
-</section>
+            <h2>🔔 Last 5 Notifications</h2>
 
+            <div id="lastNotifications">
 
+                Loading Notifications...
 
+            </div>
 
+        </section>
 
-<!-- LAST USERS -->
 
+    </main>
 
-<section class="dashboard-box">
 
+    <!-- DASHBOARD JAVASCRIPT -->
 
-<h2>👤 Last 5 New Users</h2>
-
-
-<div id="lastUsers">
-
-Loading Users...
-
-</div>
-
-
-</section>
-
-
-
-
-
-
-<!-- NOTIFICATIONS -->
-
-
-<section class="dashboard-box">
-
-
-<h2>🔔 Last 5 Notifications</h2>
-
-
-<div id="lastNotifications">
-
-Loading Notifications...
-
-</div>
-
-
-</section>
-
-
-
-</main>
-
-
-
-
-
-<script type="module" src="admin-dashboard.js"></script>
-
+    <script type="module" src="admin-dashboard.js"></script>
 
 </body>
 
