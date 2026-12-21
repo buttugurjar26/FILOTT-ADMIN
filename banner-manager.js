@@ -4,129 +4,139 @@ import { supabase } from "./supabase.js";
 // ADMIN LOGIN CHECK
 // ===============================
 if (
-    localStorage.getItem("adminLoggedIn") !== "true" ||
-    localStorage.getItem("isAdmin") !== "true"
+localStorage.getItem("adminLoggedIn") !== "true" ||
+localStorage.getItem("isAdmin") !== "true"
 ) {
-    window.location.href = "admin-login.html";
+window.location.href = "admin-login.html";
 }
 
 let moviesList = [];
 let activeBanners = [];
 
 // ===============================
-// LOAD MOVIES & BANNER STATUS
+// LOAD NORMAL MOVIES & BANNER STATUS
 // ===============================
 async function loadBannerMovies() {
-    const container = document.getElementById("bannerMoviesGrid");
-    if (!container) return;
+const container = document.getElementById("bannerMoviesGrid");
+if (!container) return;
 
-    try {
-        // 1. Fetch All Movies
-        const { data: movies, error: movieError } = await supabase
-            .from("movies")
-            .select("*")
-            .order("created_at", { ascending: false });
+try {
+    // Fetch movies
+    const { data: movies, error: movieError } = await supabase
+        .from("movies")
+        .select("*")
+        .or("coming_soon.is.null,coming_soon.eq.false")
+        .or("is_upcoming_movie.is.null,is_upcoming_movie.eq.false")
+        .order("created_at", { ascending: false });
 
-        if (movieError) throw movieError;
-        moviesList = movies || [];
+    if (movieError) throw movieError;
 
-        // 2. Fetch Active Banners
-        const { data: banners, error: bannerError } = await supabase
-            .from("banners")
-            .select("*")
-            .eq("is_active", true);
+    moviesList = movies || [];
 
-        if (bannerError) throw bannerError;
-        activeBanners = banners || [];
+    // Fetch Active Banners
+    const { data: banners, error: bannerError } = await supabase
+        .from("banners")
+        .select("*")
+        .eq("is_active", true);
 
-        renderMovieGrid();
+    if (bannerError) throw bannerError;
 
-    } catch (error) {
-        console.error("Error loading banner manager data:", error);
-        container.innerHTML = `<p class="empty-text">❌ Failed to load movies.</p>`;
-    }
+    activeBanners = banners || [];
+
+    renderMovieGrid();
+
+} catch (error) {
+    console.error("Error loading banner manager data:", error);
+    container.innerHTML = `<p class="empty-text">❌ Failed to load movies.</p>`;
+}
+
 }
 
 // ===============================
 // RENDER MOVIES GRID
 // ===============================
 function renderMovieGrid() {
-    const container = document.getElementById("bannerMoviesGrid");
-    if (!container) return;
+const container = document.getElementById("bannerMoviesGrid");
+if (!container) return;
 
-    container.innerHTML = "";
+container.innerHTML = "";
 
-    if (moviesList.length === 0) {
-        container.innerHTML = `<p class="empty-text">No Movies Found</p>`;
-        return;
-    }
+if (moviesList.length === 0) {
+    container.innerHTML = `<p class="empty-text">No Movies Found</p>`;
+    return;
+}
 
-    moviesList.forEach(movie => {
-        // Check both movie_id AND image_url for solid matching
-        const activeBanner = activeBanners.find(
-            b => b.movie_id === movie.id || (b.image_url && b.image_url === movie.poster_url)
-        );
+moviesList.forEach(movie => {
 
-        const isBanner = Boolean(activeBanner);
-        const card = document.createElement("div");
-        card.className = "movie-card";
+    const activeBanner = activeBanners.find(
+        b => b.movie_id === movie.id ||
+        (b.image_url && b.image_url === movie.poster_url)
+    );
 
-        card.innerHTML = `
-            <img src="${movie.poster_url || "logo-192.png"}" alt="${movie.title}">
-            <h3>${movie.title}</h3>
-            <button 
-                class="banner-btn ${isBanner ? 'banner-on' : 'make-banner'}"
-                onclick="toggleBanner('${movie.id}', '${movie.poster_url || 'banner1.jpg'}', ${isBanner})">
-                ${isBanner ? 'Banner ON' : 'Make Banner'}
-            </button>
-        `;
+    const isBanner = Boolean(activeBanner);
 
-        container.appendChild(card);
-    });
+    const card = document.createElement("div");
+    card.className = "movie-card";
+
+    card.innerHTML = `
+        <img src="${movie.poster_url || "logo-192.png"}" alt="${movie.title}">
+        <h3>${movie.title}</h3>
+
+        <button
+            class="banner-btn ${isBanner ? 'banner-on' : 'make-banner'}"
+            onclick="toggleBanner('${movie.id}', '${movie.poster_url || 'banner1.jpg'}', ${isBanner})">
+            ${isBanner ? 'Banner ON' : 'Make Banner'}
+        </button>
+    `;
+
+    container.appendChild(card);
+});
+
 }
 
 // ===============================
-// TOGGLE BANNER STATUS (MAKE / REMOVE BANNER)
+// TOGGLE BANNER STATUS
 // ===============================
 window.toggleBanner = async function(movieId, posterUrl, isCurrentlyBanner) {
-    try {
-        if (isCurrentlyBanner) {
-            // Remove from Banners (deletes matching movie_id or poster_url)
-            const { error } = await supabase
-                .from("banners")
-                .delete()
-                .or(`movie_id.eq.${movieId},image_url.eq.${posterUrl}`);
+try {
 
-            if (error) throw error;
+    if (isCurrentlyBanner) {
 
-        } else {
-            // Add to Banners with movie_id
-            const { error } = await supabase
-                .from("banners")
-                .insert([
-                    {
-                        movie_id: movieId,
-                        image_url: posterUrl,
-                        title: "Home Banner",
-                        is_active: true
-                    }
-                ]);
+        const { error } = await supabase
+            .from("banners")
+            .delete()
+            .or(`movie_id.eq.${movieId},image_url.eq.${posterUrl}`);
 
-            if (error) throw error;
-        }
+        if (error) throw error;
 
-        // Refresh Grid Immediately
-        loadBannerMovies();
+    } else {
 
-    } catch (error) {
-        console.error("Toggle Banner Error:", error);
-        alert("❌ Error updating banner status: " + error.message);
+        const { error } = await supabase
+            .from("banners")
+            .insert([
+                {
+                    movie_id: movieId,
+                    image_url: posterUrl,
+                    title: "Home Banner",
+                    is_active: true
+                }
+            ]);
+
+        if (error) throw error;
     }
+
+    await loadBannerMovies();
+
+} catch (error) {
+    console.error("Toggle Banner Error:", error);
+    alert("❌ Error updating banner status: " + error.message);
+}
+
 };
 
 // ===============================
 // INITIAL LOAD
 // ===============================
 document.addEventListener("DOMContentLoaded", () => {
-    loadBannerMovies();
+loadBannerMovies();
 });
