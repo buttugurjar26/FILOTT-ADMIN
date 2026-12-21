@@ -17,17 +17,20 @@ try {
 
     if (error) throw error;
 
-    // Exclude Coming Soon / Upcoming Movies
+    // Only Add Movie films
     const movies = (allMovies || []).filter(movie =>
-        movie.coming_soon !== true &&
-        movie.is_upcoming_movie !== true
+        movie.category !== null &&
+        movie.category !== undefined &&
+        String(movie.category).trim() !== ""
     );
 
     movieList.innerHTML = "";
 
     if (movies.length === 0) {
+
         movieList.innerHTML =
             `<p class="empty-text">No Movies Found</p>`;
+
         return;
     }
 
