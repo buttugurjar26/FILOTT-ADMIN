@@ -3,6 +3,7 @@ import { supabase } from "./supabase.js";
 // ===============================
 // ADMIN LOGIN CHECK
 // ===============================
+
 if (
 localStorage.getItem("adminLoggedIn") !== "true" ||
 localStorage.getItem("isAdmin") !== "true"
@@ -14,24 +15,29 @@ let moviesList = [];
 let activeBanners = [];
 
 // ===============================
-// LOAD NORMAL MOVIES & BANNER STATUS
+// LOAD NORMAL MOVIES
 // ===============================
+
 async function loadBannerMovies() {
+
 const container = document.getElementById("bannerMoviesGrid");
 if (!container) return;
 
 try {
-    // Fetch movies
-    const { data: movies, error: movieError } = await supabase
+
+    const { data: allMovies, error: movieError } = await supabase
         .from("movies")
         .select("*")
-        .or("coming_soon.is.null,coming_soon.eq.false")
-        .or("is_upcoming_movie.is.null,is_upcoming_movie.eq.false")
         .order("created_at", { ascending: false });
 
     if (movieError) throw movieError;
 
-    moviesList = movies || [];
+    // Only Add Movie films
+    moviesList = (allMovies || []).filter(movie =>
+        movie.category !== null &&
+        movie.category !== undefined &&
+        String(movie.category).trim() !== ""
+    );
 
     // Fetch Active Banners
     const { data: banners, error: bannerError } = await supabase
@@ -46,8 +52,12 @@ try {
     renderMovieGrid();
 
 } catch (error) {
+
     console.error("Error loading banner manager data:", error);
-    container.innerHTML = `<p class="empty-text">❌ Failed to load movies.</p>`;
+
+    container.innerHTML =
+        `<p class="empty-text">❌ Failed to load movies.</p>`;
+
 }
 
 }
@@ -55,14 +65,19 @@ try {
 // ===============================
 // RENDER MOVIES GRID
 // ===============================
+
 function renderMovieGrid() {
+
 const container = document.getElementById("bannerMoviesGrid");
 if (!container) return;
 
 container.innerHTML = "";
 
 if (moviesList.length === 0) {
-    container.innerHTML = `<p class="empty-text">No Movies Found</p>`;
+
+    container.innerHTML =
+        `<p class="empty-text">No Movies Found</p>`;
+
     return;
 }
 
@@ -80,16 +95,20 @@ moviesList.forEach(movie => {
 
     card.innerHTML = `
         <img src="${movie.poster_url || "logo-192.png"}" alt="${movie.title}">
+
         <h3>${movie.title}</h3>
 
         <button
             class="banner-btn ${isBanner ? 'banner-on' : 'make-banner'}"
             onclick="toggleBanner('${movie.id}', '${movie.poster_url || 'banner1.jpg'}', ${isBanner})">
+
             ${isBanner ? 'Banner ON' : 'Make Banner'}
+
         </button>
     `;
 
     container.appendChild(card);
+
 });
 
 }
@@ -97,7 +116,9 @@ moviesList.forEach(movie => {
 // ===============================
 // TOGGLE BANNER STATUS
 // ===============================
+
 window.toggleBanner = async function(movieId, posterUrl, isCurrentlyBanner) {
+
 try {
 
     if (isCurrentlyBanner) {
@@ -123,13 +144,17 @@ try {
             ]);
 
         if (error) throw error;
+
     }
 
     await loadBannerMovies();
 
 } catch (error) {
+
     console.error("Toggle Banner Error:", error);
+
     alert("❌ Error updating banner status: " + error.message);
+
 }
 
 };
@@ -137,6 +162,7 @@ try {
 // ===============================
 // INITIAL LOAD
 // ===============================
+
 document.addEventListener("DOMContentLoaded", () => {
 loadBannerMovies();
 });
