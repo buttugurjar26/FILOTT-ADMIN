@@ -1,9 +1,16 @@
+/* ==========================================
+FILMY OTT - LIVE DASHBOARD
+PREMIUM GOLDEN DASHBOARD THEME
+========================================== */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   font-family: Arial, sans-serif;
   }
+
+/* BODY */
 
 body {
 background: linear-gradient(
@@ -12,50 +19,55 @@ background: linear-gradient(
 #FFD54F 45%,
 #D4AF37 100%
 );
+
 min-height: 100vh;
 padding: 20px;
 padding-bottom: 90px;
 color: #3E2723;
+
 }
 
 /* HEADER */
 
 .header {
-    width: 100%;
-    min-height: 85px;
+width: calc(100% + 40px);
+min-height: 85px;
+margin: -20px -20px 20px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+display: flex;
+align-items: center;
+justify-content: center;
 
-    background: linear-gradient(
-        180deg,
-        #FFD54F 0%,
-        #FFC107 50%,
-        #E5A900 100%
-    );
+background: linear-gradient(
+    180deg,
+    #FFD54F 0%,
+    #FFC107 50%,
+    #E5A900 100%
+);
 
-    border: 1.5px solid #8B6508;
-    box-shadow: 0 3px 8px rgba(91, 53, 0, 0.20);
+border: 1.5px solid #8B6508;
+box-shadow: 0 3px 8px rgba(91, 53, 0, 0.20);
 
-    position: sticky;
-    top: 0;
-    z-index: 999;
+position: sticky;
+top: 0;
+z-index: 999;
+
 }
 
 .header h1 {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
+width: 100%;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 15px;
 
-    color: #5B3500;
-    font-size: 32px;
-    font-weight: 900;
-    letter-spacing: 1.5px;
-    text-align: center;
-    margin: 0;
+color: #5B3500;
+font-size: 32px;
+font-weight: 900;
+letter-spacing: 1.5px;
+text-align: center;
+margin: 0;
+
 }
 
 /* DASHBOARD */
@@ -80,11 +92,14 @@ background: linear-gradient(
 #FFC107 50%,
 #E5A900 100%
 );
+
 border: 1.5px solid #8B6508;
 border-radius: 15px;
 padding: 15px;
 text-align: center;
+
 box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
 }
 
 .card h3 {
@@ -108,11 +123,14 @@ background: linear-gradient(
 #FFC107 50%,
 #E5A900 100%
 );
+
 border: 1.5px solid #8B6508;
 border-radius: 15px;
 padding: 15px;
 margin-bottom: 20px;
+
 box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
 }
 
 .dashboard-box h2 {
@@ -129,11 +147,14 @@ align-items: center;
 gap: 10px;
 padding: 10px;
 margin-bottom: 10px;
+
 background: #FFF4C2;
 border: 1px solid #D4AF37;
 border-radius: 10px;
+
 color: #3E2723;
 font-weight: bold;
+
 }
 
 .list-item img {
@@ -143,7 +164,7 @@ object-fit: cover;
 border-radius: 8px;
 }
 
-/* OLD MOVIE LIST */
+/* MOVIE LIST */
 
 #movieList {
 display: grid;
@@ -151,11 +172,22 @@ grid-template-columns: repeat(2, 1fr);
 gap: 15px;
 }
 
+/* MOVIE CARDS - GOLDEN */
+
 .admin-card {
-background: white;
+background: linear-gradient(
+180deg,
+#FFD54F 0%,
+#FFC107 50%,
+#E5A900 100%
+);
+
+border: 1.5px solid #8B6508;
 border-radius: 15px;
 padding: 10px;
+
 box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
 }
 
 .admin-card img {
@@ -167,23 +199,38 @@ border-radius: 10px;
 
 .admin-card h3 {
 margin-top: 10px;
-color: #8b6508;
+color: #5B3500;
 }
+
+/* DELETE BUTTON */
 
 .admin-card button {
 width: 100%;
 margin-top: 10px;
 padding: 10px;
-border: none;
+
+border: 1px solid #5B3500;
 border-radius: 10px;
-background: #b30000;
+
+background: #5B3500;
 color: white;
 font-size: 16px;
+font-weight: bold;
+
 }
 
 /* MOBILE */
 
-@media(max-width:500px) {
+@media (max-width: 500px) {
+
+.header {
+    min-height: 75px;
+}
+
+.header h1 {
+    font-size: 25px;
+    gap: 10px;
+}
 
 .stats {
     grid-template-columns: repeat(2, 1fr);
@@ -195,6 +242,10 @@ font-size: 16px;
 
 #movieList {
     grid-template-columns: repeat(2, 1fr);
+}
+
+.admin-card img {
+    height: 180px;
 }
 
 }
