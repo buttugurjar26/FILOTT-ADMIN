@@ -159,25 +159,39 @@ if (action === "delete") {
 
     if (!confirmDelete) return;
 
-    const { data: deletedRows, error } = await supabase
-        .from("movies")
-        .delete()
-        .eq("id", id)
-        .select("id");
+    const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession();
 
-    if (error) {
-        alert("❌ Movie delete failed: " + error.message);
+    if (sessionError || !sessionData.session) {
+        alert("Please login again!");
+        window.location.href = "admin-login.html";
         return;
     }
 
-    if (!deletedRows || deletedRows.length === 0) {
-        alert("⚠️ Movie delete नहीं हुई। Supabase की Row Level Security (RLS) policy ने इस delete को रोक दिया हो सकता है। Admin delete permission ठीक करनी होगी।");
-        return;
+    button.disabled = true;
+
+    try {
+        const { data: result, error } = await supabase.functions.invoke(
+            "admin-delete-movie",
+            { body: { movieId: id } }
+        );
+
+        if (error) {
+            throw new Error(error.message || "Delete request failed.");
+        }
+
+        if (!result || result.success !== true) {
+            throw new Error(result?.message || "Server did not confirm movie deletion.");
+        }
+
+        alert("✅ Movie Deleted Successfully");
+        await loadMovies();
+    } catch (deleteError) {
+        console.error("Coming Soon Delete Error:", deleteError);
+        alert("❌ Movie Delete Failed: " + (deleteError.message || "Unknown error"));
+        button.disabled = false;
+        await loadMovies();
     }
-
-    alert("✅ Movie Deleted Successfully");
-
-    await loadMovies();
 }
 
 });
