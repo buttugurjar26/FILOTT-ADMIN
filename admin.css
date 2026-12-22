@@ -81,8 +81,10 @@ outline: none;
 padding: 12px 18px;
 border-radius: 25px;
 
-background: #5B3500;
-color: #fff;
+background: linear-gradient(180deg, #FFD54F 0%, #FFC107 50%, #E5A900 100%);
+color: #5B3500;
+border: 1.5px solid #8B6508;
+box-shadow: 0 3px 8px rgba(91, 53, 0, .2);
 
 font-size: 15px;
 font-weight: bold;
@@ -96,7 +98,7 @@ right: 15px;
 }
 
 .logout-btn:hover {
-background: #3E2500;
+filter: brightness(1.05);
 transform: scale(1.03);
 }
 
