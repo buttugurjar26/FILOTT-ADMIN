@@ -1,0 +1,151 @@
+/* =========================================
+   FILMY OTT - EDIT MOVIE PAGE
+   Premium Cream + Gold Theme
+   ========================================= */
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #FFF4C2 0%, #FFE082 48%, #D4AF37 100%);
+  color: #3E2723;
+}
+
+.admin-header {
+  min-height: 82px;
+  padding: 14px 18px;
+  gap: 12px;
+  background: linear-gradient(180deg, #FFD54F 0%, #FFC107 52%, #E5A900 100%);
+  border: 1.5px solid #8B6508;
+  box-shadow: 0 4px 12px rgba(91, 53, 0, .22);
+}
+
+.admin-header i {
+  color: #5B3500;
+  font-size: 30px;
+}
+
+.admin-header h1,
+.admin-header h2 {
+  margin: 0;
+  color: #5B3500;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: .5px;
+}
+
+.add-container {
+  max-width: 680px;
+  margin: 22px auto;
+  padding: 22px;
+  background: linear-gradient(180deg, #FFF0A6 0%, #FFD54F 55%, #E5A900 100%);
+  border: 1.5px solid #8B6508;
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(91, 53, 0, .2);
+}
+
+.add-container input,
+.add-container textarea,
+.add-container select {
+  width: 100%;
+  margin: 8px 0 18px;
+  padding: 14px;
+  color: #3E2723;
+  background: #FFFDF2;
+  border: 1.5px solid rgba(139, 101, 8, .38);
+  border-radius: 13px;
+  outline: none;
+  font-size: 15px;
+  box-shadow: 0 2px 7px rgba(91, 53, 0, .08);
+}
+
+.add-container input:focus,
+.add-container textarea:focus,
+.add-container select:focus {
+  border-color: #8B6508;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, .2);
+}
+
+.add-container textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.add-container label {
+  display: block;
+  margin: 8px 0 5px;
+  color: #5B3500;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.add-container label small {
+  display: inline-block;
+  margin-top: 4px;
+  color: #765400;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.add-container input[type="file"] {
+  padding: 11px;
+  background: #FFF8DC;
+  cursor: pointer;
+}
+
+.add-container > button {
+  margin-top: 8px;
+}
+
+#uploadStatus {
+  display: none;
+  margin-top: 15px;
+  padding: 12px;
+  color: #5B3500;
+  background: #FFF8DC;
+  border: 1.5px solid #D4AF37;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .admin-header {
+    min-height: 74px;
+  }
+
+  .admin-header i {
+    font-size: 26px;
+  }
+
+  .admin-header h1,
+  .admin-header h2 {
+    font-size: 24px;
+  }
+
+  .add-container {
+    margin: 15px;
+    padding: 17px;
+    border-radius: 17px;
+  }
+
+  .add-container input,
+  .add-container textarea,
+  .add-container select {
+    padding: 13px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .admin-header h1,
+  .admin-header h2 {
+    font-size: 21px;
+  }
+
+  .add-container {
+    margin: 10px;
+    padding: 14px;
+  }
+}
