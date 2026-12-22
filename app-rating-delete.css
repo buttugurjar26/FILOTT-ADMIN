@@ -15,3 +15,5 @@ body{min-height:100vh;padding-bottom:30px;background:linear-gradient(180deg,#FFF
 .loading,.empty,.error,.notice{padding:12px 0;text-align:center;background:transparent;border:0;border-radius:0;color:#5B3500;overflow-wrap:anywhere;line-height:1.5}
 .status{display:none;margin-bottom:14px;padding:11px;border-radius:9px;background:#FFFDF3;border:1px solid #B58A18;color:#5B3500;font-size:14px;overflow-wrap:anywhere}.status.show{display:block}
 @media(max-width:480px){.header{min-height:74px}.header h1{font-size:20px}.page{padding:16px 10px}.item{padding:13px}.heading h2{font-size:20px}}
+/* Keep empty/loading messages directly on the gold page background. */
+.loading,.empty,.empty-state,.error,.error-state,.notice{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:12px 0!important;color:#5B3500!important}
