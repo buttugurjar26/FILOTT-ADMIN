@@ -84,7 +84,7 @@ if (moviesList.length === 0) {
 moviesList.forEach(movie => {
 
     const activeBanner = activeBanners.find(
-        b => b.movie_id === movie.id ||
+        b => String(b.movie_id || "") === String(movie.id) ||
         (b.image_url && b.image_url === movie.poster_url)
     );
 
@@ -131,6 +131,19 @@ try {
         if (error) throw error;
 
     } else {
+
+        // Maximum seven active home banners.
+        const { data: currentBanners, error: countError } = await supabase
+            .from("banners")
+            .select("id")
+            .eq("is_active", true);
+
+        if (countError) throw countError;
+
+        if ((currentBanners || []).length >= 7) {
+            alert("Maximum 7 banner movies can be selected.");
+            return;
+        }
 
         const { error } = await supabase
             .from("banners")
