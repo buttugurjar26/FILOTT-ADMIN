@@ -66,16 +66,13 @@ async function loadMovieRequests() {
             <div class="request-card-header">
 
                 <h2>
-                    🎬 ${escapeHTML(
+                    <i class="fa-solid fa-film" aria-hidden="true"></i> ${escapeHTML(
                         request.movie_name || "Unknown Movie"
                     )}
                 </h2>
 
-                <span class="
-                    request-status
-                    ${status.toLowerCase()}
-                ">
-                    ${escapeHTML(status)}
+                <span class="request-status ${status.toLowerCase()}">
+                    <i class="fa-solid fa-clock" aria-hidden="true"></i> ${escapeHTML(status)}
                 </span>
 
             </div>
@@ -84,7 +81,7 @@ async function loadMovieRequests() {
             <div class="request-info">
 
                 <p>
-                    <strong>👤 Actor / Actress:</strong>
+                    <strong><i class="fa-solid fa-user-tie" aria-hidden="true"></i> Actor / Actress:</strong>
                     ${escapeHTML(
                         request.cast_name || "Not provided"
                     )}
@@ -92,7 +89,7 @@ async function loadMovieRequests() {
 
 
                 <p>
-                    <strong>📝 Message:</strong>
+                    <strong><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Message:</strong>
                     ${escapeHTML(
                         request.message || "No message"
                     )}
@@ -100,7 +97,7 @@ async function loadMovieRequests() {
 
 
                 <p>
-                    <strong>📅 Date:</strong>
+                    <strong><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Date:</strong>
                     ${formatDate(request.created_at)}
                 </p>
 
