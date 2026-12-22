@@ -12,6 +12,6 @@ body{min-height:100vh;padding-bottom:30px;background:linear-gradient(180deg,#FFF
 .actions{display:flex;justify-content:flex-end;margin-top:12px}
 .delete-btn{border:1px solid #8B1E1E;border-radius:9px;padding:10px 16px;background:linear-gradient(180deg,#D9534F,#B52B27);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
 .delete-btn:disabled{opacity:.6;cursor:wait}
-.loading,.empty,.error,.notice{padding:22px;text-align:center;background:#fffdf3cc;border:1px solid #B58A18;border-radius:12px;color:#5B3500;overflow-wrap:anywhere;line-height:1.5}
+.loading,.empty,.error,.notice{padding:12px 0;text-align:center;background:transparent;border:0;border-radius:0;color:#5B3500;overflow-wrap:anywhere;line-height:1.5}
 .status{display:none;margin-bottom:14px;padding:11px;border-radius:9px;background:#FFFDF3;border:1px solid #B58A18;color:#5B3500;font-size:14px;overflow-wrap:anywhere}.status.show{display:block}
 @media(max-width:480px){.header{min-height:74px}.header h1{font-size:20px}.page{padding:16px 10px}.item{padding:13px}.heading h2{font-size:20px}}
