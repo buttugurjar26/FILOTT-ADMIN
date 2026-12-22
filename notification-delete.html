@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style id="admin-header-critical">header.header,header.admin-header{background:linear-gradient(180deg,#FFD54F 0%,#FFC107 50%,#E5A900 100%)!important;border:1.5px solid #8B6508!important;box-shadow:0 5px 12px rgba(91,53,0,.25)!important;color:#5B3500!important;box-sizing:border-box}header.header h1,header.header h2,header.admin-header h1,header.admin-header h2,header.header i,header.admin-header i{color:#5B3500!important}</style>
+<title>Notification Delete | FILMY OTT Admin</title>
+<link rel="stylesheet" href="notification-delete.css?v=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<header class="header">
+<h1><i class="fa-solid fa-bell-slash"></i> NOTIFICATION DELETE</h1>
+</header>
+<main class="notification-page">
+<div class="page-heading">
+<h2>All Notifications</h2>
+<p>View and delete notifications from FILMY OTT.</p>
+</div>
+<div id="notificationStatus" class="status" role="status" aria-live="polite"></div>
+<div id="notificationsList" class="notifications-list">
+<div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> Loading notifications...</div>
+</div>
+</main>
+<script src="admin.js"></script>
+<script type="module" src="notification-delete.js?v=1"></script>
+</body>
+</html>
