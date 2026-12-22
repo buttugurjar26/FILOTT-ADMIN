@@ -18,3 +18,5 @@ body{min-height:100vh;padding-bottom:30px;background:linear-gradient(180deg,#FFF
 .status{display:none;margin-bottom:14px;padding:11px;border-radius:9px;background:#FFFDF3;border:1px solid #B58A18;color:#5B3500;font-size:14px}
 .status.show{display:block}
 @media(max-width:480px){.header{min-height:74px}.header h1{font-size:21px}.notification-page{padding:17px 11px}.notification-card{padding:14px}.notification-card h3{font-size:16px}}
+/* Keep empty/loading messages directly on the gold page background. */
+.loading,.empty,.empty-state,.error,.error-state,.notice{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:12px 0!important;color:#5B3500!important}
