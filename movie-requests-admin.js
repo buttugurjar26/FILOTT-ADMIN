@@ -195,44 +195,36 @@ window.updateRequestStatus = async function (
 window.deleteMovieRequest = async function (
     id
 ) {
-
-    const confirmDelete =
-        confirm(
-            "Are you sure you want to delete this request?"
-        );
-
-
-    if (!confirmDelete) {
-
-        return;
-    }
-
-
-    const { error } = await supabase
-        .from("movie_requests")
-        .delete()
-        .eq("id", id);
-
-
-    if (error) {
-
-        console.error(error);
-
-        alert(
-            "❌ Request delete nahi ho saki."
-        );
-
-        return;
-    }
-
-
-    alert(
-        "✅ Movie request deleted."
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this request?"
     );
 
+    if (!confirmDelete) return;
 
-    loadMovieRequests();
+    try {
+        const { data, error } = await supabase
+            .from("movie_requests")
+            .delete()
+            .eq("id", id)
+            .select("id");
 
+        if (error) {
+            console.error("Movie request delete error:", error);
+            alert("❌ Request delete nahi ho saki. Supabase DELETE permission (RLS Policy) check karein.\n\n" + error.message);
+            return;
+        }
+
+        if (!data || data.length === 0) {
+            alert("❌ Request delete nahi hui. Supabase me movie_requests table ki DELETE RLS Policy check karein.");
+            return;
+        }
+
+        alert("✅ Movie request deleted successfully.");
+        await loadMovieRequests();
+    } catch (error) {
+        console.error("Unexpected movie request delete error:", error);
+        alert("❌ Delete karte waqt error aaya: " + (error.message || "Unknown error"));
+    }
 };
 
 
