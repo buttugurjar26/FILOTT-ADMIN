@@ -1,4 +1,5 @@
 import { supabase } from "./supabase.js";
+import { loadMovieForAdminEdit, updateMovieForAdminEdit } from "./movie-admin-common.js";
 
 const CLOUD_NAME = "peni6puh";
 const UPLOAD_PRESET = "filmy-ott";
@@ -48,14 +49,12 @@ async function loadMovie() {
         return;
     }
 
-    const { data, error } = await supabase
-        .from("movies")
-        .select("*")
-        .eq("id", movieId)
-        .single();
-
-    if (error || !data) {
-        alert("Movie Not Found");
+    let data;
+    try {
+        data = await loadMovieForAdminEdit(movieId);
+    } catch (error) {
+        console.error("Edit Movie Load Error:", error);
+        alert("Movie Not Found: " + error.message);
         return;
     }
 
@@ -128,19 +127,14 @@ window.updateMovie = async function () {
 
         status.innerHTML = "☁️ Updating Movie...";
 
-        const { error } = await supabase
-            .from("movies")
-            .update({
-                title: title,
-                description: description,
-                category: category,
-                movieyear: Number(year),
-                poster_url: posterUrl,
-                video_url: videoUrl
-            })
-            .eq("id", movieId);
-
-        if (error) throw error;
+        await updateMovieForAdminEdit(movieId, {
+            title: title,
+            description: description,
+            category: category,
+            movieyear: Number(year),
+            poster_url: posterUrl,
+            video_url: videoUrl
+        });
 
         status.innerHTML = "✅ Movie Updated Successfully.";
 
