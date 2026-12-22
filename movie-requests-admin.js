@@ -39,7 +39,7 @@ async function loadMovieRequests() {
 
         requestsContainer.innerHTML = `
             <div class="loading">
-                🎬 No movie requests found.
+                No movie requests found.
             </div>
         `;
 
