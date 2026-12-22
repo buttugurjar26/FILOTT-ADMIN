@@ -5,37 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style id="admin-header-critical">header.header{background:linear-gradient(180deg,#FFD54F 0%,#FFC107 50%,#E5A900 100%)!important;border:1.5px solid #8B6508!important;box-shadow:0 5px 12px rgba(91,53,0,.25)!important;color:#5B3500!important;box-sizing:border-box}header.header h1,header.header i{color:#5B3500!important}</style>
 <title>User Manager | FILMY OTT Admin</title>
-<link rel="stylesheet" href="user-manager.css?v=1">
+<link rel="stylesheet" href="user-manager.css?v=2">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
 <header class="header"><h1><i class="fa-solid fa-users-gear"></i> USER MANAGER</h1></header>
 <main class="page">
-<nav class="tabs" aria-label="User management sections">
-<button class="tab active" data-target="notificationsSection"><i class="fa-solid fa-bell-slash"></i> Notification Delete</button>
-<button class="tab" data-target="commentsSection"><i class="fa-solid fa-comments"></i> Comment Delete</button>
-<button class="tab" data-target="movieRatingsSection"><i class="fa-solid fa-star"></i> Movie Rating Delete</button>
-<button class="tab" data-target="appRatingsSection"><i class="fa-solid fa-mobile-screen-button"></i> App Rating Delete</button>
-</nav>
-<div id="globalStatus" class="status" role="status" aria-live="polite"></div>
-<section id="notificationsSection" class="panel active">
-<div class="section-heading"><h2>Notification Delete</h2><p>FILMY OTT की notifications देखें और जरूरत होने पर delete करें।</p></div>
-<div id="notificationsList" class="items"><div class="loading">Loading notifications...</div></div>
-</section>
-<section id="commentsSection" class="panel">
-<div class="section-heading"><h2>Comment Delete</h2><p>गलत, अभद्र या गाली-गलौच वाले comments हटाएँ।</p></div>
-<div id="commentsList" class="items"><div class="loading">Loading comments...</div></div>
-</section>
-<section id="movieRatingsSection" class="panel">
-<div class="section-heading"><h2>Movie Rating Delete</h2><p>किसी movie की मौजूदा rating को 0 करके हटाएँ।</p></div>
-<div id="movieRatingsList" class="items"><div class="loading">Loading movie ratings...</div></div>
-</section>
-<section id="appRatingsSection" class="panel">
-<div class="section-heading"><h2>App Rating Delete</h2><p>App की user ratings का प्रबंधन।</p></div>
-<div class="notice"><i class="fa-solid fa-circle-info"></i><div><strong>App rating data उपलब्ध नहीं है।</strong><p>मौजूदा FILMY OTT user app code में app-rating submit करने या Supabase में app ratings save करने की सुविधा नहीं मिली। इसलिए इस समय delete करने के लिए कोई app-rating record source नहीं है। पहले app rating feature/table जोड़ना होगा।</p></div></div>
+<div class="section-heading"><h2>User Management</h2><p>Notifications, comments और ratings को अलग-अलग manage करें।</p></div>
+<section class="manager-grid">
+<a class="manager-card" href="notification-delete.html"><span class="card-icon"><i class="fa-solid fa-bell-slash"></i></span><h2>Notification Delete</h2><p>View • Delete Notifications</p></a>
+<a class="manager-card" href="comment-delete.html"><span class="card-icon"><i class="fa-solid fa-comments"></i></span><h2>Comment Delete</h2><p>View • Delete User Comments</p></a>
+<a class="manager-card" href="movie-rating-delete.html"><span class="card-icon"><i class="fa-solid fa-star"></i></span><h2>Movie Rating Delete</h2><p>Manage Movie Ratings</p></a>
+<a class="manager-card" href="app-rating-delete.html"><span class="card-icon"><i class="fa-solid fa-mobile-screen-button"></i></span><h2>App Rating Delete</h2><p>Manage App Ratings</p></a>
 </section>
 </main>
 <script src="admin.js"></script>
-<script type="module" src="user-manager.js?v=1"></script>
 </body>
 </html>
