@@ -1,4 +1,5 @@
 import { supabase } from "./supabase.js";
+import { deleteMovieForAdmin } from "./movie-admin-common.js";
 
 // =================================
 // ADMIN AUTH CHECK
@@ -123,130 +124,28 @@ window.location.href =
 };
 
 // =================================
-// VERIFY MOVIE DELETION
-// =================================
-
-async function verifyMovieDeletion(movieId) {
-
-const { data, error } = await supabase
-    .from("movies")
-    .select("id")
-    .eq("id", movieId)
-    .maybeSingle();
-
-if (error) {
-
-    console.error("Deletion Verification Error:", error);
-
-    throw new Error(
-        "Could not verify deletion: " + error.message
-    );
-
-}
-
-return data === null;
-
-}
-
-// =================================
-// SECURE DELETE MOVIE
+// SHARED SECURE DELETE MOVIE
 // =================================
 
 window.deleteMovie = async function (movieId) {
+    const ok = confirm("Are you sure you want to delete this movie?");
+    if (!ok) return;
 
-const ok = confirm(
-    "Are you sure you want to delete this movie?"
-);
+    const buttons = document.querySelectorAll(".delete-btn");
+    buttons.forEach(button => { button.disabled = true; });
 
-if (!ok) return;
-
-const buttons = document.querySelectorAll(".delete-btn");
-
-buttons.forEach(button => {
-    button.disabled = true;
-});
-
-try {
-
-    const { data: sessionData, error: sessionError } =
-        await supabase.auth.getSession();
-
-    if (sessionError || !sessionData.session) {
-
-        alert("Please login again!");
-
-        window.location.href = "admin-login.html";
-
-        return;
-
+    try {
+        await deleteMovieForAdmin(movieId);
+        allMovies = allMovies.filter(movie => String(movie.id) !== String(movieId));
+        displayMovies(allMovies);
+        alert("✅ Movie Deleted Successfully!");
+    } catch (error) {
+        console.error("Movie Delete Error:", error);
+        alert("❌ Movie Delete Failed: " + (error.message || "Unknown error"));
+        await loadMovies();
+    } finally {
+        buttons.forEach(button => { button.disabled = false; });
     }
-
-    const { data, error } = await supabase.functions.invoke(
-        "admin-delete-movie",
-        {
-            body: {
-                movieId: movieId
-            }
-        }
-    );
-
-    console.log("Delete Function Response:", data);
-    console.log("Delete Function Error:", error);
-
-    let deletionSuccessful = false;
-
-    if (!error && data && data.success === true) {
-
-        deletionSuccessful = true;
-
-    } else {
-
-        console.warn(
-            "Edge Function did not confirm deletion. Checking database..."
-        );
-
-        deletionSuccessful = await verifyMovieDeletion(movieId);
-
-    }
-
-    if (!deletionSuccessful) {
-
-        const message =
-            data?.message ||
-            error?.message ||
-            "Movie still exists in database.";
-
-        throw new Error(message);
-
-    }
-
-    allMovies = allMovies.filter(
-        movie => String(movie.id) !== String(movieId)
-    );
-
-    displayMovies(allMovies);
-
-    alert("✅ Movie Deleted Successfully!");
-
-} catch (error) {
-
-    console.error("Movie Delete Error:", error);
-
-    alert(
-        "❌ Movie Delete Failed: " +
-        (error.message || "Unknown error")
-    );
-
-    await loadMovies();
-
-} finally {
-
-    buttons.forEach(button => {
-        button.disabled = false;
-    });
-
-}
-
 };
 
 // =================================
