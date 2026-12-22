@@ -80,23 +80,42 @@
         required
     >
 
-    <select id="movieCategory" required>
-
+    <div class="movie-category-picker" id="movieCategoryPicker">
+        <button type="button" class="category-picker-trigger" id="categoryPickerTrigger" aria-expanded="false">
+            <span id="categoryPickerLabel">Select Category</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="category-picker-menu" id="categoryPickerMenu">
+        <button type="button" class="category-option" data-value="Movie"><i class="fa-solid fa-clapperboard"></i><span>Movie</span></button>
+        <button type="button" class="category-option" data-value="Web Series"><i class="fa-solid fa-tv"></i><span>Web Series</span></button>
+        <button type="button" class="category-option" data-value="Action"><i class="fa-solid fa-bolt"></i><span>Action</span></button>
+        <button type="button" class="category-option" data-value="Romantic"><i class="fa-solid fa-heart"></i><span>Romantic</span></button>
+        <button type="button" class="category-option" data-value="Mythological"><i class="fa-solid fa-landmark"></i><span>Mythological</span></button>
+        <button type="button" class="category-option" data-value="Comedy"><i class="fa-solid fa-face-laugh"></i><span>Comedy</span></button>
+        <button type="button" class="category-option" data-value="Drama"><i class="fa-solid fa-masks-theater"></i><span>Drama</span></button>
+        <button type="button" class="category-option" data-value="Thriller"><i class="fa-solid fa-puzzle-piece"></i><span>Thriller</span></button>
+        <button type="button" class="category-option" data-value="Horror"><i class="fa-solid fa-ghost"></i><span>Horror</span></button>
+        <button type="button" class="category-option" data-value="Crime"><i class="fa-solid fa-shield-halved"></i><span>Crime</span></button>
+        <button type="button" class="category-option" data-value="Sci-Fi"><i class="fa-solid fa-user-astronaut"></i><span>Sci-Fi</span></button>
+        <button type="button" class="category-option" data-value="Animation"><i class="fa-solid fa-film"></i><span>Animation</span></button>
+        <button type="button" class="category-option" data-value="Documentary"><i class="fa-solid fa-video"></i><span>Documentary</span></button>
+        </div>
+    </div>
+    <select id="movieCategory" required class="category-value-select" aria-label="Movie Category">
         <option value="">Select Category</option>
-        <option value="Movie">🎞️ Movie</option>
-        <option value="Web Series">📺 Web Series</option>
-        <option value="Action">⚡ Action</option>
-        <option value="Romantic">💖 Romantic</option>
-        <option value="Mythological">🏛️ Mythological</option>
-        <option value="Comedy">😄 Comedy</option>
-        <option value="Drama">🎭 Drama</option>
-        <option value="Thriller">🧩 Thriller</option>
-        <option value="Horror">👻 Horror</option>
-        <option value="Crime">🚨 Crime</option>
-        <option value="Sci-Fi">🛸 Sci-Fi</option>
-        <option value="Animation">🧸 Animation</option>
-        <option value="Documentary">📽️ Documentary</option>
-
+        <option value="Movie">Movie</option>
+        <option value="Web Series">Web Series</option>
+        <option value="Action">Action</option>
+        <option value="Romantic">Romantic</option>
+        <option value="Mythological">Mythological</option>
+        <option value="Comedy">Comedy</option>
+        <option value="Drama">Drama</option>
+        <option value="Thriller">Thriller</option>
+        <option value="Horror">Horror</option>
+        <option value="Crime">Crime</option>
+        <option value="Sci-Fi">Sci-Fi</option>
+        <option value="Animation">Animation</option>
+        <option value="Documentary">Documentary</option>
     </select>
 
     <label>Release Date</label>
@@ -143,7 +162,7 @@
 
 </section>
 
-<script type="module" src="add-movie.js?v=20261223-1"></script>
+<script type="module" src="add-movie.js?v=20261223-2"></script>
 
 </body>
 </html>
