@@ -1,3 +1,40 @@
+// =====================================
+// CATEGORY PICKER (FONT AWESOME)
+// =====================================
+document.addEventListener("DOMContentLoaded", function () {
+    const picker = document.getElementById("movieCategoryPicker");
+    const trigger = document.getElementById("categoryPickerTrigger");
+    const menu = document.getElementById("categoryPickerMenu");
+    const select = document.getElementById("movieCategory");
+    const label = document.getElementById("categoryPickerLabel");
+    if (!picker || !trigger || !menu || !select || !label) return;
+
+    trigger.addEventListener("click", function () {
+        const isOpen = picker.classList.toggle("open");
+        trigger.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    menu.querySelectorAll(".category-option").forEach(function (option) {
+        option.addEventListener("click", function () {
+            const value = option.dataset.value;
+            select.value = value;
+            label.textContent = value;
+            menu.querySelectorAll(".category-option").forEach(btn => btn.classList.remove("selected"));
+            option.classList.add("selected");
+            picker.classList.remove("open");
+            trigger.setAttribute("aria-expanded", "false");
+            select.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+    });
+
+    document.addEventListener("click", function (event) {
+        if (!picker.contains(event.target)) {
+            picker.classList.remove("open");
+            trigger.setAttribute("aria-expanded", "false");
+        }
+    });
+});
+
 import { supabase } from "./supabase.js";
 
 const CLOUD_NAME = "peni6puh";
