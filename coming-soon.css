@@ -60,8 +60,10 @@ transform: translateY(-50%);
 border: none;
 padding: 10px 18px;
 border-radius: 25px;
-background: #5B3500;
-color: #FFF;
+background: linear-gradient(180deg, #FFD54F 0%, #FFC107 50%, #E5A900 100%);
+color: #5B3500;
+border: 1.5px solid #8B6508;
+box-shadow: 0 3px 8px rgba(91, 53, 0, .2);
 cursor: pointer;
 font-weight: bold;
 }
