@@ -1,0 +1,20 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{min-height:100vh;padding-bottom:30px;background:linear-gradient(180deg,#FFF4C2 0%,#FFD54F 45%,#D4AF37 100%);color:#3E2723}
+.header{width:100%;min-height:82px;padding:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#FFD54F 0%,#FFC107 50%,#E5A900 100%);border:1.5px solid #8B6508;border-top:none;box-shadow:0 5px 12px rgba(91,53,0,.30)}
+.header h1{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;color:#5B3500;font-size:27px;font-weight:900;letter-spacing:1px}
+.notification-page{width:100%;max-width:900px;margin:0 auto;padding:22px 16px}
+.page-heading{margin-bottom:18px;text-align:center;color:#5B3500}
+.page-heading h2{font-size:23px;margin-bottom:7px}
+.page-heading p{font-size:14px}
+.notifications-list{display:grid;gap:14px}
+.notification-card{background:linear-gradient(180deg,#FFFDF3,#FFF4C2);border:1.5px solid #B58A18;border-radius:15px;padding:17px;box-shadow:0 4px 12px rgba(91,53,0,.15)}
+.notification-card h3{font-size:18px;color:#5B3500;margin-bottom:9px;overflow-wrap:anywhere}
+.notification-card p{font-size:14px;line-height:1.5;color:#49351D;overflow-wrap:anywhere}
+.notification-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:12px;color:#765719}
+.card-actions{display:flex;justify-content:flex-end;margin-top:14px}
+.delete-btn{border:1px solid #8B1E1E;border-radius:9px;padding:10px 17px;background:linear-gradient(180deg,#D9534F,#B52B27);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.delete-btn:disabled{opacity:.6;cursor:wait}
+.loading,.empty-state,.error-state{padding:25px;text-align:center;background:rgba(255,253,243,.8);border:1px solid #B58A18;border-radius:13px;color:#5B3500}
+.status{display:none;margin-bottom:14px;padding:11px;border-radius:9px;background:#FFFDF3;border:1px solid #B58A18;color:#5B3500;font-size:14px}
+.status.show{display:block}
+@media(max-width:480px){.header{min-height:74px}.header h1{font-size:21px}.notification-page{padding:17px 11px}.notification-card{padding:14px}.notification-card h3{font-size:16px}}
