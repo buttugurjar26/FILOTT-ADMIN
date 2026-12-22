@@ -1,5 +1,4 @@
 import { supabase } from "./supabase.js";
-import { deleteMovieForAdmin } from "./movie-admin-common.js";
 
 const movieList = document.getElementById("movieList");
 
@@ -151,25 +150,108 @@ if (action === "edit") {
 }
 
 
-// Delete Movie — shared with Manage Movies
+// Delete Movie — same implementation as Manage Movies
 if (action === "delete") {
-    const confirmDelete = confirm("Are you sure you want to delete this upcoming movie?");
-    if (!confirmDelete) return;
 
-    const deleteButtons = movieList.querySelectorAll(".delete-btn");
-    deleteButtons.forEach(item => { item.disabled = true; });
+    const ok = confirm(
+        "Are you sure you want to delete this upcoming movie?"
+    );
+
+    if (!ok) return;
+
+    const buttons = movieList.querySelectorAll(".delete-btn");
+
+    buttons.forEach(button => {
+        button.disabled = true;
+    });
 
     try {
-        await deleteMovieForAdmin(id);
-        alert("✅ Movie Deleted Successfully");
+
+        const { data: sessionData, error: sessionError } =
+            await supabase.auth.getSession();
+
+        if (sessionError || !sessionData.session) {
+
+            alert("Please login again!");
+
+            window.location.href = "admin-login.html";
+
+            return;
+
+        }
+
+        const { data, error } = await supabase.functions.invoke(
+            "admin-delete-movie",
+            {
+                body: {
+                    movieId: id
+                }
+            }
+        );
+
+        console.log("Delete Function Response:", data);
+        console.log("Delete Function Error:", error);
+
+        let deletionSuccessful = false;
+
+        if (!error && data && data.success === true) {
+
+            deletionSuccessful = true;
+
+        } else {
+
+            console.warn(
+                "Edge Function did not confirm deletion. Checking database..."
+            );
+
+            const { data: remainingMovie, error: verifyError } = await supabase
+                .from("movies")
+                .select("id")
+                .eq("id", id)
+                .maybeSingle();
+
+            if (verifyError) {
+                throw new Error("Could not verify deletion: " + verifyError.message);
+            }
+
+            deletionSuccessful = remainingMovie === null;
+
+        }
+
+        if (!deletionSuccessful) {
+
+            const message =
+                data?.message ||
+                error?.message ||
+                "Movie still exists in database.";
+
+            throw new Error(message);
+
+        }
+
+        alert("✅ Movie Deleted Successfully!");
+
         await loadMovies();
+
     } catch (deleteError) {
+
         console.error("Coming Soon Delete Error:", deleteError);
-        alert("❌ Movie Delete Failed: " + (deleteError.message || "Unknown error"));
+
+        alert(
+            "❌ Movie Delete Failed: " +
+            (deleteError.message || "Unknown error")
+        );
+
         await loadMovies();
+
     } finally {
-        deleteButtons.forEach(item => { item.disabled = false; });
+
+        buttons.forEach(button => {
+            button.disabled = false;
+        });
+
     }
+
 }
 });
  
