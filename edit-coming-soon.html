@@ -3,37 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Edit Coming Soon Movie | FILMY OTT</title>
-<link rel="stylesheet" href="edit-coming-soon.css?v=1">
+<title>Edit Coming Soon Movie - FILMY OTT</title>
+<link rel="stylesheet" href="add-movie.css">
+<link rel="stylesheet" href="edit-movie.css">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+.add-container > button {
+  width:100%; min-height:52px; padding:14px 18px; display:flex;
+  align-items:center; justify-content:center; gap:10px;
+  background:linear-gradient(180deg,#FFF0A6 0%,#FFD54F 45%,#E5A900 100%);
+  color:#5B3500; border:1.5px solid #8B6508; border-radius:28px;
+  box-shadow:0 5px 12px rgba(91,53,0,.28),inset 0 1px 0 rgba(255,255,255,.55);
+  font-size:16px; font-weight:900; cursor:pointer;
+}
+.add-container > button i { color:#5B3500; margin:0; }
+.add-container > button:disabled { opacity:.65; cursor:not-allowed; }
+</style>
 </head>
 <body>
 <header class="admin-header">
-  <i class="fa-solid fa-calendar-pen"></i>
-  <h2>Edit Coming Soon Movie</h2>
+<i class="fa-solid fa-pen-to-square"></i>
+<h2>Edit Coming Soon Movie</h2>
 </header>
-<main class="edit-container">
-  <label for="movieTitle">Movie Name</label>
-  <input type="text" id="movieTitle" placeholder="Enter Movie Name" required>
+<section class="add-container">
+<input type="text" id="movieTitle" placeholder="Movie Name" required>
 
-  <label>Current Poster</label>
-  <img id="posterPreview" class="preview" alt="Current movie poster">
-  <label for="moviePoster">Change Poster (optional)</label>
-  <input type="file" id="moviePoster" accept="image/*">
-  <p id="posterStatus" class="status">Existing poster will be kept unless replaced.</p>
+<label for="moviePoster">Poster Upload</label>
+<input type="file" id="moviePoster" accept="image/*">
 
-  <label>Current Trailer</label>
-  <video id="trailerPreview" class="preview trailer-preview" controls playsinline></video>
-  <label for="movieTrailer">Change Trailer (optional)</label>
-  <input type="file" id="movieTrailer" accept="video/*">
-  <p id="trailerStatus" class="status">Existing trailer will be kept unless replaced.</p>
+<label for="movieTrailer">Trailer Upload</label>
+<input type="file" id="movieTrailer" accept="video/*">
 
-  <label for="releaseDate">Release Date</label>
-  <input type="date" id="releaseDate" required>
+<input type="date" id="releaseDate" required>
 
-  <button type="button" id="updateComingSoonBtn"><i class="fa-solid fa-cloud-arrow-up"></i> Update Coming Soon Movie</button>
-  <p id="uploadStatus" class="upload-status" aria-live="polite"></p>
-</main>
-<script type="module" src="edit-coming-soon.js?v=1"></script>
+<button type="button" id="updateComingSoonBtn">
+<i class="fa-solid fa-cloud-arrow-up"></i>
+Save Changes
+</button>
+<p id="uploadStatus" class="upload-status" aria-live="polite"></p>
+</section>
+<script type="module" src="edit-coming-soon.js?v=2"></script>
 </body>
 </html>
