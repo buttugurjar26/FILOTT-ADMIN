@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Coming Soon Movie | FILMY OTT</title>
+<link rel="stylesheet" href="edit-coming-soon.css?v=1">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+<header class="admin-header">
+  <i class="fa-solid fa-calendar-pen"></i>
+  <h2>Edit Coming Soon Movie</h2>
+</header>
+<main class="edit-container">
+  <label for="movieTitle">Movie Name</label>
+  <input type="text" id="movieTitle" placeholder="Enter Movie Name" required>
+
+  <label>Current Poster</label>
+  <img id="posterPreview" class="preview" alt="Current movie poster">
+  <label for="moviePoster">Change Poster (optional)</label>
+  <input type="file" id="moviePoster" accept="image/*">
+  <p id="posterStatus" class="status">Existing poster will be kept unless replaced.</p>
+
+  <label>Current Trailer</label>
+  <video id="trailerPreview" class="preview trailer-preview" controls playsinline></video>
+  <label for="movieTrailer">Change Trailer (optional)</label>
+  <input type="file" id="movieTrailer" accept="video/*">
+  <p id="trailerStatus" class="status">Existing trailer will be kept unless replaced.</p>
+
+  <label for="releaseDate">Release Date</label>
+  <input type="date" id="releaseDate" required>
+
+  <button type="button" id="updateComingSoonBtn"><i class="fa-solid fa-cloud-arrow-up"></i> Update Coming Soon Movie</button>
+  <p id="uploadStatus" class="upload-status" aria-live="polite"></p>
+</main>
+<script type="module" src="edit-coming-soon.js?v=1"></script>
+</body>
+</html>
