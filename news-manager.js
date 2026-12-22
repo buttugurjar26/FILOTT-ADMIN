@@ -149,8 +149,13 @@ data.forEach((item) => {
 
     const deleteBtn = document.createElement("button");
     deleteBtn.className = "delete-btn";
+    deleteBtn.type = "button";
     deleteBtn.textContent = "Delete";
-    deleteBtn.onclick = () => window.deleteNews(item.id);
+    deleteBtn.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        window.deleteNews(item.id);
+    });
 
     actions.appendChild(editBtn);
     actions.appendChild(deleteBtn);
@@ -174,17 +179,28 @@ window.deleteNews = async (id) => {
 
 if (!confirm("Delete this news?")) return;
 
-const { error } = await supabase
-.from("news")
-.delete()
-.eq("id", id);
+try {
+    newsStatus.style.display = "block";
+    newsStatus.textContent = "Deleting news...";
 
-if (error) {
+    const { data, error } = await supabase
+        .from("news")
+        .delete()
+        .eq("id", id)
+        .select("id");
 
-    alert(error.message);
+    if (error) throw error;
 
+    if (!data || data.length === 0) {
+        throw new Error("News delete nahi hui. Supabase DELETE permission (RLS Policy) check karein.");
+    }
+
+    newsStatus.textContent = "News deleted successfully.";
+} catch (error) {
+    console.error("Delete News Error:", error);
+    newsStatus.textContent = "Delete failed: " + error.message;
+    alert("News delete nahi hui: " + error.message);
     return;
-
 }
 
 if (editNewsId === id) {
