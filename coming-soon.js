@@ -159,13 +159,19 @@ if (action === "delete") {
 
     if (!confirmDelete) return;
 
-    const { error } = await supabase
+    const { data: deletedRows, error } = await supabase
         .from("movies")
         .delete()
-        .eq("id", id);
+        .eq("id", id)
+        .select("id");
 
     if (error) {
-        alert("❌ " + error.message);
+        alert("❌ Movie delete failed: " + error.message);
+        return;
+    }
+
+    if (!deletedRows || deletedRows.length === 0) {
+        alert("⚠️ Movie delete नहीं हुई। Supabase की Row Level Security (RLS) policy ने इस delete को रोक दिया हो सकता है। Admin delete permission ठीक करनी होगी।");
         return;
     }
 
