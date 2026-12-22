@@ -6,10 +6,6 @@ const titleInput = document.getElementById("movieTitle");
 const posterInput = document.getElementById("moviePoster");
 const trailerInput = document.getElementById("movieTrailer");
 const dateInput = document.getElementById("releaseDate");
-const posterPreview = document.getElementById("posterPreview");
-const trailerPreview = document.getElementById("trailerPreview");
-const posterStatus = document.getElementById("posterStatus");
-const trailerStatus = document.getElementById("trailerStatus");
 const updateBtn = document.getElementById("updateComingSoonBtn");
 const uploadStatus = document.getElementById("uploadStatus");
 
@@ -53,22 +49,7 @@ async function loadMovie() {
     oldTrailerUrl = movie.trailer_url || "";
     oldComingSoonStatus = Boolean(movie.coming_soon);
 
-    if (oldPosterUrl) {
-      posterPreview.src = oldPosterUrl;
-      posterPreview.hidden = false;
-      posterStatus.textContent = "Existing poster loaded. Select a new file only if you want to replace it.";
-    } else {
-      posterPreview.hidden = true;
-      posterStatus.textContent = "No existing poster found.";
-    }
-    if (oldTrailerUrl) {
-      trailerPreview.src = oldTrailerUrl;
-      trailerPreview.hidden = false;
-      trailerStatus.textContent = "Existing trailer loaded. Select a new file only if you want to replace it.";
-    } else {
-      trailerPreview.hidden = true;
-      trailerStatus.textContent = "No existing trailer found.";
-    }
+
   } catch (error) {
     console.error("Coming Soon edit load error:", error);
     alert("Movie load failed: " + error.message);
@@ -78,16 +59,7 @@ async function loadMovie() {
   }
 }
 
-posterInput.addEventListener("change", () => {
-  posterStatus.textContent = posterInput.files[0]
-    ? "Selected: " + posterInput.files[0].name
-    : "Existing poster will be kept.";
-});
-trailerInput.addEventListener("change", () => {
-  trailerStatus.textContent = trailerInput.files[0]
-    ? "Selected: " + trailerInput.files[0].name
-    : "Existing trailer will be kept.";
-});
+
 
 updateBtn.addEventListener("click", async () => {
   const title = titleInput.value.trim();
