@@ -100,7 +100,7 @@ window.adminForgotPassword = async function () {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
 
             redirectTo:
-                "https://buttugurjar26.github.io/FILOTT-ADMIN/reset-password.html?role=admin"
+                "https://buttugurjar26.github.io/FILOTT-ADMIN/admin-reset-password.html?role=admin"
 
         });
 
