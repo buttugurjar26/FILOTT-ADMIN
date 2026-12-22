@@ -1,4 +1,5 @@
 import { supabase } from "./supabase.js";
+import { deleteMovieForAdmin } from "./movie-admin-common.js";
 
 const movieList = document.getElementById("movieList");
 
@@ -150,51 +151,27 @@ if (action === "edit") {
 }
 
 
-// Delete Movie
+// Delete Movie — shared with Manage Movies
 if (action === "delete") {
-
-    const confirmDelete = confirm(
-        "Are you sure you want to delete this upcoming movie?"
-    );
-
+    const confirmDelete = confirm("Are you sure you want to delete this upcoming movie?");
     if (!confirmDelete) return;
 
-    const { data: sessionData, error: sessionError } =
-        await supabase.auth.getSession();
-
-    if (sessionError || !sessionData.session) {
-        alert("Please login again!");
-        window.location.href = "admin-login.html";
-        return;
-    }
-
-    button.disabled = true;
+    const deleteButtons = movieList.querySelectorAll(".delete-btn");
+    deleteButtons.forEach(item => { item.disabled = true; });
 
     try {
-        const { data: result, error } = await supabase.functions.invoke(
-            "admin-delete-movie",
-            { body: { movieId: id } }
-        );
-
-        if (error) {
-            throw new Error(error.message || "Delete request failed.");
-        }
-
-        if (!result || result.success !== true) {
-            throw new Error(result?.message || "Server did not confirm movie deletion.");
-        }
-
+        await deleteMovieForAdmin(id);
         alert("✅ Movie Deleted Successfully");
         await loadMovies();
     } catch (deleteError) {
         console.error("Coming Soon Delete Error:", deleteError);
         alert("❌ Movie Delete Failed: " + (deleteError.message || "Unknown error"));
-        button.disabled = false;
         await loadMovies();
+    } finally {
+        deleteButtons.forEach(item => { item.disabled = false; });
     }
 }
-
 });
-
+ 
 // Start
 loadMovies();
