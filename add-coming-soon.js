@@ -1,4 +1,5 @@
 import { supabase } from "./supabase.js";
+import { loadMovieForAdminEdit, updateMovieForAdminEdit } from "./movie-admin-common.js";
 
 // ===============================
 // HTML ELEMENTS
@@ -101,16 +102,12 @@ saveBtn.innerHTML = "Update Upcoming Movie";
 
 saveBtn.disabled = true;
 
-const { data, error } = await supabase
-    .from("movies")
-    .select("*")
-    .eq("id", editId)
-    .single();
-
-if (error || !data) {
-
-    alert("❌ Movie Details Load नहीं हो सके।");
-
+let data;
+try {
+    data = await loadMovieForAdminEdit(editId);
+} catch (error) {
+    console.error("Coming Soon Edit Load Error:", error);
+    alert("❌ Movie Details Load नहीं हो सके: " + error.message);
     saveBtn.disabled = false;
     return;
 }
@@ -232,10 +229,7 @@ try {
     // UPDATE
     if (editId) {
 
-        result = await supabase
-            .from("movies")
-            .update(movieData)
-            .eq("id", editId);
+        result = await updateMovieForAdminEdit(editId, movieData);
 
     }
 
@@ -248,7 +242,7 @@ try {
 
     }
 
-    if (result.error) {
+    if (result?.error) {
         throw result.error;
     }
 
