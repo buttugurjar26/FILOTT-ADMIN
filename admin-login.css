@@ -321,3 +321,11 @@ color: #D32F2F;
 }
 
 }
+
+
+/* FORCE GOLDEN GRADIENT ON THE MAIN ADMIN LOGIN CARD */
+body .admin-login-section > .admin-login-card {
+    background: linear-gradient(180deg, #FFD54F 0%, #FFC107 50%, #E5A900 100%) !important;
+    border: 2px solid #8B6508 !important;
+    box-shadow: 0 8px 22px rgba(91, 53, 0, 0.30), inset 0 1px 4px rgba(255, 255, 255, 0.45) !important;
+}
