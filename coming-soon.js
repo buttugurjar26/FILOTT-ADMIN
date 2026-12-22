@@ -146,7 +146,7 @@ if (action === "toggle") {
 if (action === "edit") {
 
     window.location.href =
-        `add-coming-soon.html?id=${encodeURIComponent(id)}`;
+        `edit-coming-soon.html?id=${encodeURIComponent(id)}`;
 }
 
 
