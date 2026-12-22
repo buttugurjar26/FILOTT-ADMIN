@@ -7,7 +7,7 @@ async function loadRatings(){
  const {data,error}=await supabase.from("movies").select("id,title,rating").order("rating",{ascending:false});
  if(error){list.replaceChildren(el("div","error","Movie ratings load nahi hui: "+error.message));return}
  const rated=(data||[]).filter(m=>Number(m.rating||0)>0);
- if(!rated.length){list.replaceChildren(el("div","empty","No rating found."));return}
+ if(!rated.length){list.replaceChildren(el("div","empty","No movie rating found."));return}
  list.replaceChildren();
  rated.forEach(movie=>{
   const card=el("article","item");card.appendChild(el("h3","",movie.title||"Untitled Movie"));card.appendChild(el("p","","Current rating: "+Number(movie.rating).toFixed(1)+" / 5"));
