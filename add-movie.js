@@ -335,7 +335,11 @@ try {
 
                 trailer_url: trailerUrl,
 
-                watch_url: watchUrl
+                watch_url: watchUrl,
+
+                // Regular Add Movie entries must never be marked as upcoming.
+                coming_soon: false,
+                is_upcoming_movie: false
             }
         ])
         .select()
