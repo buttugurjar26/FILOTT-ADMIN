@@ -15,9 +15,10 @@ color: #3E2723;
 /* HEADER */
 .header {
 width: 100%;
+min-height: 64px;
 padding: 15px;
 display: flex;
-justify-content: space-between;
+justify-content: center;
 align-items: center;
 background: linear-gradient(180deg, #FFD54F 0%, #FFC107 50%, #E5A900 100%);
 border: 1.5px solid #8B6508;
@@ -25,6 +26,11 @@ box-shadow: 0 5px 12px rgba(91, 53, 0, .25);
 }
 
  .header h1 {
+width: 100%;
+margin: 0;
+display: flex;
+justify-content: center;
+align-items: center;
 color: #5B3500;
 font-size: 27px;
 font-weight: 900;
