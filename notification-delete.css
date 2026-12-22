@@ -14,7 +14,7 @@ body{min-height:100vh;padding-bottom:30px;background:linear-gradient(180deg,#FFF
 .card-actions{display:flex;justify-content:flex-end;margin-top:14px}
 .delete-btn{border:1px solid #8B1E1E;border-radius:9px;padding:10px 17px;background:linear-gradient(180deg,#D9534F,#B52B27);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
 .delete-btn:disabled{opacity:.6;cursor:wait}
-.loading,.empty-state,.error-state{padding:25px;text-align:center;background:rgba(255,253,243,.8);border:1px solid #B58A18;border-radius:13px;color:#5B3500}
+.loading,.empty-state,.error-state{padding:12px 0;text-align:center;background:transparent;border:0;border-radius:0;color:#5B3500}
 .status{display:none;margin-bottom:14px;padding:11px;border-radius:9px;background:#FFFDF3;border:1px solid #B58A18;color:#5B3500;font-size:14px}
 .status.show{display:block}
 @media(max-width:480px){.header{min-height:74px}.header h1{font-size:21px}.notification-page{padding:17px 11px}.notification-card{padding:14px}.notification-card h3{font-size:16px}}
