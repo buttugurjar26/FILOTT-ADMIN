@@ -132,15 +132,18 @@ try {
 
     } else {
 
-        // Maximum seven active home banners.
-        const { data: currentBanners, error: countError } = await supabase
-            .from("banners")
-            .select("id")
-            .eq("is_active", true);
+        // Count only selected banners that belong to visible Add Movie cards.
+        // Ignore duplicate or orphan banner rows so hidden records do not block selection.
+        const selectedMovieIds = new Set(
+            moviesList
+                .filter(movie => activeBanners.some(b =>
+                    String(b.movie_id || "") === String(movie.id) ||
+                    (b.image_url && b.image_url === movie.poster_url)
+                ))
+                .map(movie => String(movie.id))
+        );
 
-        if (countError) throw countError;
-
-        if ((currentBanners || []).length >= 7) {
+        if (selectedMovieIds.size >= 7) {
             alert("Maximum 7 banner movies can be selected.");
             return;
         }
