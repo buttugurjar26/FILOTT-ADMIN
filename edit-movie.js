@@ -53,21 +53,29 @@ async function loadMovie() {
     document.getElementById("movieName").value = data.title || "";
     document.getElementById("movieDescription").value = data.description || "";
 
-    // Preserve the movie's existing category even if it is not
-    // currently listed among the dropdown options.
     const categorySelect = document.getElementById("movieCategory");
-    const savedCategory = String(data.category || "").trim();
-
-    if (
-        savedCategory &&
-        !Array.from(categorySelect.options).some(
-            option => option.value === savedCategory
-        )
-    ) {
-        categorySelect.add(new Option(savedCategory, savedCategory));
-    }
-
-    categorySelect.value = savedCategory;
+    const savedCategories = String(data.category || "").split(",").map(value => value.trim()).filter(Boolean).slice(0, 3);
+    savedCategories.forEach(value => {
+        let option = Array.from(categorySelect.options).find(item => item.value === value);
+        if (!option) {
+            option = new Option(value, value);
+            categorySelect.add(option);
+        }
+        option.selected = true;
+        const pickerOption = document.querySelector('#movieCategoryPicker .category-option[data-value="' + CSS.escape(value) + '"]');
+        if (pickerOption) pickerOption.classList.add("selected");
+        else {
+            const menu = document.getElementById("categoryPickerMenu");
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "category-option selected";
+            button.dataset.value = value;
+            button.textContent = value;
+            menu.appendChild(button);
+            button.addEventListener("click", () => toggleEditCategory(button, value));
+        }
+    });
+    document.getElementById("categoryPickerLabel").textContent = savedCategories.join(", ") || "Select up to 3 Categories";
     document.getElementById("movieYear").value = data.movieyear || "";
 
     oldPoster = data.poster_url || "";
@@ -83,7 +91,7 @@ window.updateMovie = async function () {
 
     const title = document.getElementById("movieName").value.trim();
     const description = document.getElementById("movieDescription").value.trim();
-    const category = document.getElementById("movieCategory").value;
+    const category = Array.from(document.getElementById("movieCategory").selectedOptions).map(option => option.value).join(", ");
     const year = document.getElementById("movieYear").value;
 
     const posterFile = document.getElementById("moviePoster").files[0];
