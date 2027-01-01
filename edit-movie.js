@@ -10,6 +10,26 @@ const movieId = params.get("id");
 let oldPoster = "";
 let oldVideo = "";
 
+function renderEditCategoryChips() {
+    const select = document.getElementById("movieCategory");
+    const chips = document.getElementById("selectedCategoryChips");
+    const label = document.getElementById("categoryPickerLabel");
+    if (!select || !chips || !label) return;
+    chips.innerHTML = "";
+    Array.from(select.options).filter(item => item.selected && item.value).forEach(item => {
+        const chip = document.createElement("span");
+        chip.className = "selected-category-chip";
+        chip.innerHTML = `<span>${item.value}</span><button type="button" aria-label="Remove ${item.value} category">&times;</button>`;
+        chip.querySelector("button").addEventListener("click", () => {
+            item.selected = false;
+            document.querySelector(`#movieCategoryPicker .category-option[data-value="${CSS.escape(item.value)}"]`)?.classList.remove("selected");
+            label.textContent = Array.from(select.options).filter(x => x.selected && x.value).map(x => x.value).join(", ") || "Select up to 3 Categories";
+            renderEditCategoryChips();
+        });
+        chips.appendChild(chip);
+    });
+}
+
 // ===============================
 // CLOUDINARY UPLOAD
 // ===============================
@@ -76,6 +96,7 @@ async function loadMovie() {
         }
     });
     document.getElementById("categoryPickerLabel").textContent = savedCategories.join(", ") || "Select up to 3 Categories";
+    renderEditCategoryChips();
     document.getElementById("movieYear").value = data.movieyear || "";
 
     oldPoster = data.poster_url || "";
