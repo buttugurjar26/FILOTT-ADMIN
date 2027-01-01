@@ -1,7 +1,7 @@
 // =====================================
 // CATEGORY PICKER
 // =====================================
-document.addEventListener("DOMContentLoaded", function () {
+function setupAddCategoryPicker() {
     const picker = document.getElementById("movieCategoryPicker");
     const trigger = document.getElementById("categoryPickerTrigger");
     const menu = document.getElementById("categoryPickerMenu");
@@ -73,7 +73,13 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     renderCategories();
-});
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupAddCategoryPicker, { once: true });
+} else {
+    setupAddCategoryPicker();
+}
 import { supabase } from "./supabase.js";
 
 const CLOUD_NAME = "peni6puh";
