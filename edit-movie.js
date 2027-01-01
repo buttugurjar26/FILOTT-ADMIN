@@ -227,5 +227,12 @@ function setupEditCategoryPicker() {
 // START
 // ===============================
 
-setupEditCategoryPicker();
-loadMovie();
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+        setupEditCategoryPicker();
+        loadMovie();
+    }, { once: true });
+} else {
+    setupEditCategoryPicker();
+    loadMovie();
+}
