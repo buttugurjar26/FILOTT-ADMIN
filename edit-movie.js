@@ -180,7 +180,52 @@ window.updateMovie = async function () {
 };
 
 // ===============================
+// CATEGORY PICKER EVENTS
+// ===============================
+function toggleEditCategory(button, value) {
+    const select = document.getElementById("movieCategory");
+    const option = Array.from(select.options).find(item => item.value === value);
+    if (!option) return;
+    const selectedCount = Array.from(select.options).filter(item => item.selected && item.value).length;
+    if (!option.selected && selectedCount >= 3) {
+        document.getElementById("categoryPickerLabel").textContent = "Maximum 3 categories";
+        return;
+    }
+    option.selected = !option.selected;
+    button.classList.toggle("selected", option.selected);
+    renderEditCategoryChips();
+}
+
+function setupEditCategoryPicker() {
+    const picker = document.getElementById("movieCategoryPicker");
+    const trigger = document.getElementById("categoryPickerTrigger");
+    const menu = document.getElementById("categoryPickerMenu");
+    if (!picker || !trigger || !menu) return;
+
+    trigger.addEventListener("click", event => {
+        event.preventDefault();
+        const open = picker.classList.toggle("open");
+        trigger.setAttribute("aria-expanded", String(open));
+    });
+
+    menu.querySelectorAll(".category-option").forEach(button => {
+        button.addEventListener("click", event => {
+            event.preventDefault();
+            toggleEditCategory(button, button.dataset.value);
+        });
+    });
+
+    document.addEventListener("click", event => {
+        if (!picker.contains(event.target)) {
+            picker.classList.remove("open");
+            trigger.setAttribute("aria-expanded", "false");
+        }
+    });
+}
+
+// ===============================
 // START
 // ===============================
 
+setupEditCategoryPicker();
 loadMovie();
