@@ -508,7 +508,9 @@ button {
 .category-picker-menu .category-option:hover,.category-picker-menu .category-option.selected{background:#FFE7A0;color:#5B3500}
 @media(max-width:480px){.category-picker-trigger{padding:13px;font-size:14px}.category-picker-menu .category-option{font-size:14px}}
 
-/* Selected category chips with one-tap remove control */
-.selected-category-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;}
-.selected-category-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 10px 7px 13px;border:1px solid #9A7100;border-radius:22px;background:#FFF4C2;color:#5B3500;font-weight:800;font-size:13px;}
-.selected-category-chip button{width:23px;height:23px;border:0;border-radius:50%;background:#8B1E1E;color:#fff;font-size:18px;line-height:18px;font-weight:900;cursor:pointer;padding:0;}
+
+/* Selected category chips and working remove control */
+.selected-category-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.selected-category-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 9px 6px 12px;border:1px solid #9A7100;border-radius:22px;background:#FFF4C2;color:#5B3500;font-weight:800;font-size:13px}
+.selected-category-chip .remove-category-chip{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;min-width:26px;margin:0;padding:0;border:0;border-radius:50%;background:#8B1E1E;color:#fff;font-size:20px;line-height:1;box-shadow:none;cursor:pointer;position:relative;z-index:2}
+.selected-category-chip .remove-category-chip:hover{background:#641313}
