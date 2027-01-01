@@ -1,5 +1,5 @@
 // =====================================
-// CATEGORY PICKER (FONT AWESOME)
+// CATEGORY PICKER
 // =====================================
 document.addEventListener("DOMContentLoaded", function () {
     const picker = document.getElementById("movieCategoryPicker");
@@ -8,46 +8,59 @@ document.addEventListener("DOMContentLoaded", function () {
     const select = document.getElementById("movieCategory");
     const label = document.getElementById("categoryPickerLabel");
     const chips = document.getElementById("selectedCategoryChips");
-    if (!picker || !trigger || !menu || !select || !label) return;
-    function renderCategoryChips() {
-        if (!chips) return;
-        chips.innerHTML = "";
-        Array.from(select.options).filter(item => item.selected && item.value).forEach(item => {
+    if (!picker || !trigger || !menu || !select || !label || !chips) return;
+
+    function selectedValues() {
+        return Array.from(select.options).filter(option => option.selected && option.value).map(option => option.value);
+    }
+
+    function renderCategories() {
+        const values = selectedValues();
+        label.textContent = values.join(", ") || "Select up to 3 Categories";
+        chips.replaceChildren();
+        values.forEach(value => {
             const chip = document.createElement("span");
             chip.className = "selected-category-chip";
-            chip.innerHTML = `<span>${item.value}</span><button type="button" aria-label="Remove ${item.value} category">&times;</button>`;
-            chip.querySelector("button").addEventListener("click", () => {
-                item.selected = false;
-                const option = menu.querySelector(`.category-option[data-value="${CSS.escape(item.value)}"]`);
-                option?.classList.remove("selected");
-                label.textContent = Array.from(select.options).filter(x => x.selected && x.value).map(x => x.value).join(", ") || "Select up to 3 Categories";
-                renderCategoryChips();
-                renderCategoryChips();
-            select.dispatchEvent(new Event("change", { bubbles: true }));
+            const name = document.createElement("span");
+            name.textContent = value;
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "remove-category-chip";
+            remove.setAttribute("aria-label", "Remove " + value);
+            remove.textContent = "×";
+            remove.addEventListener("click", function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                const option = Array.from(select.options).find(item => item.value === value);
+                if (option) option.selected = false;
+                const pickerOption = Array.from(menu.querySelectorAll(".category-option")).find(item => item.dataset.value === value);
+                if (pickerOption) pickerOption.classList.remove("selected");
+                renderCategories();
+                select.dispatchEvent(new Event("change", { bubbles: true }));
             });
+            chip.append(name, remove);
             chips.appendChild(chip);
         });
     }
 
     trigger.addEventListener("click", function () {
-        const isOpen = picker.classList.toggle("open");
-        trigger.setAttribute("aria-expanded", String(isOpen));
+        const open = picker.classList.toggle("open");
+        trigger.setAttribute("aria-expanded", String(open));
     });
 
-    menu.querySelectorAll(".category-option").forEach(function (option) {
-        option.addEventListener("click", function () {
-            const value = option.dataset.value;
-            const selected = Array.from(select.options).filter(item => item.selected).map(item => item.value);
-            const alreadySelected = option.classList.contains("selected");
-            if (!alreadySelected && selected.length >= 3) {
+    menu.querySelectorAll(".category-option").forEach(function (button) {
+        button.addEventListener("click", function (event) {
+            event.preventDefault();
+            const value = button.dataset.value;
+            const option = Array.from(select.options).find(item => item.value === value);
+            if (!option) return;
+            if (!option.selected && selectedValues().length >= 3) {
                 label.textContent = "Maximum 3 categories";
                 return;
             }
-            option.classList.toggle("selected", !alreadySelected);
-            const selectOption = Array.from(select.options).find(item => item.value === value);
-            if (selectOption) selectOption.selected = !alreadySelected;
-            const values = Array.from(select.options).filter(item => item.selected).map(item => item.value);
-            label.textContent = values.length ? values.join(", ") : "Select up to 3 Categories";
+            option.selected = !option.selected;
+            button.classList.toggle("selected", option.selected);
+            renderCategories();
             select.dispatchEvent(new Event("change", { bubbles: true }));
         });
     });
@@ -58,8 +71,9 @@ document.addEventListener("DOMContentLoaded", function () {
             trigger.setAttribute("aria-expanded", "false");
         }
     });
-});
 
+    renderCategories();
+});
 import { supabase } from "./supabase.js";
 
 const CLOUD_NAME = "peni6puh";
@@ -501,7 +515,10 @@ try {
 
     document.getElementById("watchMovieLink").value = "";
 
-    Array.from(document.getElementById("movieCategory").options).forEach(option => option.selected = false);\n    document.querySelectorAll("#movieCategoryMenu .category-option, #movieCategoryPicker .category-option").forEach(option => option.classList.remove("selected"));\n    document.getElementById("categoryPickerLabel").textContent = "Select up to 3 Categories";
+    Array.from(document.getElementById("movieCategory").options).forEach(option => option.selected = false);
+    document.querySelectorAll("#movieCategoryPicker .category-option").forEach(option => option.classList.remove("selected"));
+    document.getElementById("selectedCategoryChips").replaceChildren();
+    document.getElementById("categoryPickerLabel").textContent = "Select up to 3 Categories";
 
     document.getElementById("movieYear").value = "";
 
