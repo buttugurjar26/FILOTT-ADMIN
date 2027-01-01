@@ -7,7 +7,27 @@ document.addEventListener("DOMContentLoaded", function () {
     const menu = document.getElementById("categoryPickerMenu");
     const select = document.getElementById("movieCategory");
     const label = document.getElementById("categoryPickerLabel");
+    const chips = document.getElementById("selectedCategoryChips");
     if (!picker || !trigger || !menu || !select || !label) return;
+    function renderCategoryChips() {
+        if (!chips) return;
+        chips.innerHTML = "";
+        Array.from(select.options).filter(item => item.selected && item.value).forEach(item => {
+            const chip = document.createElement("span");
+            chip.className = "selected-category-chip";
+            chip.innerHTML = `<span>${item.value}</span><button type="button" aria-label="Remove ${item.value} category">&times;</button>`;
+            chip.querySelector("button").addEventListener("click", () => {
+                item.selected = false;
+                const option = menu.querySelector(`.category-option[data-value="${CSS.escape(item.value)}"]`);
+                option?.classList.remove("selected");
+                label.textContent = Array.from(select.options).filter(x => x.selected && x.value).map(x => x.value).join(", ") || "Select up to 3 Categories";
+                renderCategoryChips();
+                renderCategoryChips();
+            select.dispatchEvent(new Event("change", { bubbles: true }));
+            });
+            chips.appendChild(chip);
+        });
+    }
 
     trigger.addEventListener("click", function () {
         const isOpen = picker.classList.toggle("open");
