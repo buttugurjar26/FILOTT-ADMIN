@@ -15,21 +15,33 @@ function renderEditCategoryChips() {
     const chips = document.getElementById("selectedCategoryChips");
     const label = document.getElementById("categoryPickerLabel");
     if (!select || !chips || !label) return;
-    chips.innerHTML = "";
-    Array.from(select.options).filter(item => item.selected && item.value).forEach(item => {
+    const values = Array.from(select.options).filter(item => item.selected && item.value).map(item => item.value);
+    label.textContent = values.join(", ") || "Select up to 3 Categories";
+    chips.replaceChildren();
+    values.forEach(value => {
         const chip = document.createElement("span");
         chip.className = "selected-category-chip";
-        chip.innerHTML = `<span>${item.value}</span><button type="button" aria-label="Remove ${item.value} category">&times;</button>`;
-        chip.querySelector("button").addEventListener("click", () => {
-            item.selected = false;
-            document.querySelector(`#movieCategoryPicker .category-option[data-value="${CSS.escape(item.value)}"]`)?.classList.remove("selected");
-            label.textContent = Array.from(select.options).filter(x => x.selected && x.value).map(x => x.value).join(", ") || "Select up to 3 Categories";
+        const name = document.createElement("span");
+        name.textContent = value;
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "remove-category-chip";
+        remove.setAttribute("aria-label", "Remove " + value);
+        remove.textContent = "×";
+        remove.addEventListener("click", event => {
+            event.preventDefault();
+            event.stopPropagation();
+            const option = Array.from(select.options).find(item => item.value === value);
+            if (option) option.selected = false;
+            document.querySelectorAll("#movieCategoryPicker .category-option").forEach(button => {
+                if (button.dataset.value === value) button.classList.remove("selected");
+            });
             renderEditCategoryChips();
         });
+        chip.append(name, remove);
         chips.appendChild(chip);
     });
 }
-
 // ===============================
 // CLOUDINARY UPLOAD
 // ===============================
