@@ -17,12 +17,17 @@ document.addEventListener("DOMContentLoaded", function () {
     menu.querySelectorAll(".category-option").forEach(function (option) {
         option.addEventListener("click", function () {
             const value = option.dataset.value;
-            select.value = value;
-            label.textContent = value;
-            menu.querySelectorAll(".category-option").forEach(btn => btn.classList.remove("selected"));
-            option.classList.add("selected");
-            picker.classList.remove("open");
-            trigger.setAttribute("aria-expanded", "false");
+            const selected = Array.from(select.options).filter(item => item.selected).map(item => item.value);
+            const alreadySelected = option.classList.contains("selected");
+            if (!alreadySelected && selected.length >= 3) {
+                label.textContent = "Maximum 3 categories";
+                return;
+            }
+            option.classList.toggle("selected", !alreadySelected);
+            const selectOption = Array.from(select.options).find(item => item.value === value);
+            if (selectOption) selectOption.selected = !alreadySelected;
+            const values = Array.from(select.options).filter(item => item.selected).map(item => item.value);
+            label.textContent = values.length ? values.join(", ") : "Select up to 3 Categories";
             select.dispatchEvent(new Event("change", { bubbles: true }));
         });
     });
@@ -186,7 +191,7 @@ const trailerFile = document.getElementById("movieTrailer").files[0];
 
 const watchUrl = document.getElementById("watchMovieLink").value.trim();
 
-const category = document.getElementById("movieCategory").value;
+const category = Array.from(document.getElementById("movieCategory").selectedOptions).map(option => option.value).join(", ");
 
 const releaseDate = document.getElementById("movieYear").value;
 
@@ -476,7 +481,7 @@ try {
 
     document.getElementById("watchMovieLink").value = "";
 
-    document.getElementById("movieCategory").selectedIndex = 0;
+    Array.from(document.getElementById("movieCategory").options).forEach(option => option.selected = false);\n    document.querySelectorAll("#movieCategoryMenu .category-option, #movieCategoryPicker .category-option").forEach(option => option.classList.remove("selected"));\n    document.getElementById("categoryPickerLabel").textContent = "Select up to 3 Categories";
 
     document.getElementById("movieYear").value = "";
 
