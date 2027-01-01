@@ -149,3 +149,9 @@ body {
     padding: 14px;
   }
 }
+
+/* Selected category chips and working remove control */
+.selected-category-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.selected-category-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 9px 6px 12px;border:1px solid #9A7100;border-radius:22px;background:#FFF4C2;color:#5B3500;font-weight:800;font-size:13px}
+.selected-category-chip .remove-category-chip{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;min-width:26px;margin:0;padding:0;border:0;border-radius:50%;background:#8B1E1E;color:#fff;font-size:20px;line-height:1;box-shadow:none;cursor:pointer;position:relative;z-index:2}
+.selected-category-chip .remove-category-chip:hover{background:#641313}
